@@ -87,7 +87,8 @@ def load_split(config: Config, split: str, num_qubits: int) -> Circuits:
         num_qubits: One of data.qubit_counts.
 
     Returns:
-        Circuits of the split with the counts of shots_per_circuit shots each. A file
+        Circuits of the split with the counts of data.shots_per_circuit shots each, or
+        of all shots of the file when it is null. A file
         read before in the same process is returned from memory, so the result must
         not be changed.
 

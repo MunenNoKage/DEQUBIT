@@ -93,6 +93,16 @@ def test_load_circuits_counts_only_first_shots(tmp_path: Path) -> None:
     np.testing.assert_array_equal(circuits.counts[1], expected)
 
 
+def test_load_circuits_without_shots_per_circuit_counts_all_shots(tmp_path: Path) -> None:
+    """With shots_per_circuit None every circuit has the counts of all its shots."""
+    path = tmp_path / "noisy.h5"
+    write_fake_file(path, num_circuits=3, seed=0)
+
+    circuits = load_circuits(path, shots_per_circuit=None)
+
+    np.testing.assert_array_equal(circuits.counts.sum(axis=-1), FAKE_SHOTS)
+
+
 def test_load_circuits_rejects_too_few_shots(tmp_path: Path) -> None:
     """Asking for more shots than the file has raises ValueError."""
     path = tmp_path / "noisy.h5"

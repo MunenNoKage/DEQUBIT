@@ -166,15 +166,16 @@ def index_to_bits(shots: torch.Tensor, num_qubits: int) -> torch.Tensor:
     return (shots.unsqueeze(-1) >> positions) & 1
 
 
-def load_circuits(path: Path, shots_per_circuit: int) -> Circuits:
+def load_circuits(path: Path, shots_per_circuit: int | None) -> Circuits:
     """Read the circuits of one noisy file.
 
     The shots of a circuit are stored in random order, so the first shots_per_circuit
     shots are a random sample of them.
 
     Args:
-        path: File with the noisy shots, for example data_v4/noisy_train_N5.h5.
-        shots_per_circuit: Number of shots counted for each circuit.
+        path: File with the noisy shots, for example data_v5/noisy_train_N5.h5.
+        shots_per_circuit: Number of shots counted for each circuit; None counts all
+            shots of the file.
 
     Returns:
         Circuits of the file.
@@ -186,7 +187,7 @@ def load_circuits(path: Path, shots_per_circuit: int) -> Circuits:
     with h5py.File(path, "r") as file:
         if not file.attrs["complete"]:
             raise ValueError(f"{path} was not written completely")
-        if file.attrs["num_shots"] < shots_per_circuit:
+        if shots_per_circuit is not None and file.attrs["num_shots"] < shots_per_circuit:
             raise ValueError(
                 f"{path} has {file.attrs['num_shots']} shots per circuit, "
                 f"not {shots_per_circuit}"
@@ -212,7 +213,7 @@ def load_circuits(path: Path, shots_per_circuit: int) -> Circuits:
         )
 
 
-def load_clifford_circuits(path: Path, shots_per_circuit: int) -> Circuits:
+def load_clifford_circuits(path: Path, shots_per_circuit: int | None) -> Circuits:
     """Read a file of data2/clifford_generation.py into dense counts and targets.
 
     The file stores the distinct measured bitstrings and the support of P_target; here
@@ -220,8 +221,9 @@ def load_clifford_circuits(path: Path, shots_per_circuit: int) -> Circuits:
 
     Args:
         path: File, for example data_clifford/clifford_train_N5.h5.
-        shots_per_circuit: Number of shots every circuit must have; the file stores
-            counts, not the shots in order, so fewer shots cannot be taken.
+        shots_per_circuit: Number of shots every circuit must have, or None for any
+            number; the file stores counts, not the shots in order, so fewer shots
+            cannot be taken.
 
     Returns:
         Circuits of the file.
@@ -233,7 +235,7 @@ def load_clifford_circuits(path: Path, shots_per_circuit: int) -> Circuits:
     with h5py.File(path, "r") as file:
         if not file.attrs["complete"]:
             raise ValueError(f"{path} was not written completely")
-        if file.attrs["num_shots"] != shots_per_circuit:
+        if shots_per_circuit is not None and file.attrs["num_shots"] != shots_per_circuit:
             raise ValueError(
                 f"{path} has {file.attrs['num_shots']} shots per circuit, "
                 f"not {shots_per_circuit}"

@@ -6,10 +6,10 @@
 seed: 42
 
 paths:
-  # Files of data2/generation.py with the noisy shots, P_target, the circuit metadata
+  # Files of data2/fixed_data_generation.py with the noisy shots, P_target, the circuit metadata
   # and the device calibration. {split} is replaced by train, val or test and
   # {num_qubits} by every number of data.qubit_counts.
-  data: data_v4/noisy_{split}_N{num_qubits}.h5
+  data: data_v5/noisy_{split}_N{num_qubits}.h5
   model: models/
   # {split} is replaced by validation or test.
   metrics: results/metrics_{split}.json
@@ -25,11 +25,11 @@ data:
   # Numbers of qubits of the circuits used, each with its own files. The shared scorer
   # is trained on all of them together, every other model once per number.
   qubit_counts: [3, 5, 6, 8, 9, 11]
-  # Shots of one circuit corrected together and averaged into one distribution; the
-  # files hold 92160.
-  shots_per_circuit: 92160
+  # Shots of one circuit corrected together and averaged into one distribution; null
+  # takes all shots of the files, 45 * 2**num_qubits (360 at 3 qubits, 92160 at 11).
+  shots_per_circuit: null
   # Circuit families left out of training and validation, to test the models on
-  # families they never saw: any of qft, phase_estimation, hlf, bv, iqp.
+  # families they never saw: any of qaoa, phase_estimation, hlf, bv, iqp.
   excluded_types: []
   # Numbers of qubits whose training and validation circuits also include the Clifford
   # circuits of paths.clifford_data (one or two correct outputs); small sizes only,
@@ -112,7 +112,7 @@ evaluation:
   models: [mlp, shared_scorer]
   seeds: [0, 1, 2, 3, 4]
   # Inference mode of the reported numbers: expected, sample or argmax.
-  inference: sample
+  inference: expected
   # Bootstrap samples and coverage of the confidence intervals of the medians and of
   # the paired comparisons of every model with the best baseline.
   bootstrap_resamples: 2000
@@ -138,29 +138,16 @@ ablation:
       train: true
       overrides:
         - model.shared_scorer.use_neighbourhood=true
-        - evaluation.seeds=[0, 1, 2, 3, 4]
-        - evaluation.models=[shared_scorer]
-    with_neighbourhood_and_thinned_shots:
-      train: true
-      overrides:
-        - model.shared_scorer.use_neighbourhood=true
-        - training.min_shots=1024
-        - evaluation.seeds=[0, 1, 2, 3, 4]
-        - evaluation.models=[shared_scorer]
-    with_clifford_training:
-      train: true
-      overrides:
-        - data.clifford_qubit_counts=[5, 8, 11]
         - evaluation.models=[shared_scorer]
     trained_on_3_to_8_qubits:
       train: true
       overrides:
         - data.qubit_counts=[3, 5, 6, 8]
         - evaluation.models=[shared_scorer]
-    without_qft:
+    without_qaoa:
       train: true
       overrides:
-        - data.excluded_types=[qft]
+        - data.excluded_types=[qaoa]
         - evaluation.models=[shared_scorer]
         - evaluation.seeds=[0, 1]
     without_hlf:
@@ -181,27 +168,9 @@ ablation:
         - data.excluded_types=[iqp]
         - evaluation.models=[shared_scorer]
         - evaluation.seeds=[0, 1]
-    shots_1024:
+    sampled_inference:
       train: false
-      overrides: [data.shots_per_circuit=1024]
-    shots_8192:
-      train: false
-      overrides: [data.shots_per_circuit=8192]
-    trained_on_thinned_shots:
-      train: true
-      overrides:
-        - training.min_shots=1024
-        - evaluation.models=[shared_scorer]
-        - evaluation.seeds=[0, 1]
-    trained_on_1024_shots:
-      train: true
-      overrides:
-        - data.shots_per_circuit=1024
-        - evaluation.models=[shared_scorer]
-        - evaluation.seeds=[0, 1]
-    expected_inference:
-      train: false
-      overrides: [evaluation.inference=expected]
+      overrides: [evaluation.inference=sample]
     calibration_noise_20:
       train: false
       overrides: [evaluation.calibration_noise=0.2]
