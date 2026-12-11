@@ -509,26 +509,52 @@ def oracle_support_mass(circuit: SparseCircuit, rng: np.random.Generator) -> np.
     return rng.multinomial(circuit.num_shots, circuit.target_probs) / circuit.num_shots
 
 
-def hammer_support_mass(circuit: SparseCircuit, device: torch.device) -> np.ndarray:
+def hammer_support_mass(
+    circuit: SparseCircuit, device: torch.device, passes: int = 1
+) -> np.ndarray:
     """Apply HAMMER to one circuit, as dequbit.baselines.hammer_correction.
+
+    With several passes every pass corrects the output of the one before, which sharpens
+    the distribution further.
 
     Args:
         circuit: Circuit to correct.
         device: Device of the computation.
+        passes: Number of times HAMMER is applied.
 
     Returns:
         Probability of the corrected distribution on every bitstring of the support,
         shape (support,).
     """
-    num_qubits = circuit.num_qubits
-    num_counted = (num_qubits + 1) // 2
     bitstrings = torch.as_tensor(circuit.bitstrings, device=device)
-    bits = words_to_bits(bitstrings, num_qubits).float()
+    bits = words_to_bits(bitstrings, circuit.num_qubits).float()
     probabilities = torch.as_tensor(circuit.counts, device=device, dtype=torch.float64)
     probabilities = probabilities / probabilities.sum()
 
-    strength = torch.zeros(num_qubits + 1, device=device, dtype=torch.float64)
-    all_rows = torch.arange(len(bitstrings), device=device)
+    for _ in range(passes):
+        probabilities = _hammer_pass(bits, probabilities)
+
+    targets = torch.as_tensor(circuit.target_bitstrings, device=device)
+
+    return lookup_counts(RowIndex(bitstrings), probabilities, targets).cpu().numpy()
+
+
+def _hammer_pass(bits: torch.Tensor, probabilities: torch.Tensor) -> torch.Tensor:
+    """One pass of HAMMER over the measured bitstrings.
+
+    Args:
+        bits: Bits of the measured bitstrings as floats, shape (bitstrings, num_qubits).
+        probabilities: Probability of every measured bitstring, float64 of shape
+            (bitstrings,), summing to 1.
+
+    Returns:
+        Corrected probabilities, float64 of shape (bitstrings,), summing to 1.
+    """
+    num_qubits = bits.shape[-1]
+    num_counted = (num_qubits + 1) // 2
+
+    strength = torch.zeros(num_qubits + 1, device=bits.device, dtype=torch.float64)
+    all_rows = torch.arange(len(bits), device=bits.device)
     for rows in all_rows.split(HAMMER_ROWS_PER_CHUNK):
         distances = _hamming_distances(bits[rows], bits)
         weights = probabilities.expand_as(distances)
@@ -536,7 +562,7 @@ def hammer_support_mass(circuit: SparseCircuit, device: torch.device) -> np.ndar
             distances.flatten(), weights=weights.flatten(), minlength=num_qubits + 1
         )
     # A distance at which no probability was found gets weight 0, as in the paper.
-    distance_weights = torch.zeros(num_qubits + 1, device=device, dtype=torch.float64)
+    distance_weights = torch.zeros(num_qubits + 1, device=bits.device, dtype=torch.float64)
     counted = strength[:num_counted]
     distance_weights[:num_counted] = torch.where(
         counted > 0, 1 / counted.clamp_min(1e-300), torch.zeros_like(counted)
@@ -552,10 +578,8 @@ def hammer_support_mass(circuit: SparseCircuit, device: torch.device) -> np.ndar
         scores[rows] += (distance_weights[distances] * probabilities * less_likely).sum(dim=1)
 
     corrected = scores * probabilities
-    corrected = corrected / corrected.sum()
-    targets = torch.as_tensor(circuit.target_bitstrings, device=device)
 
-    return lookup_counts(RowIndex(bitstrings), corrected, targets).cpu().numpy()
+    return corrected / corrected.sum()
 
 
 def l1_from_support_mass(mass: np.ndarray, target_probs: np.ndarray) -> float:

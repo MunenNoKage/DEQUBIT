@@ -236,9 +236,9 @@ def test_evaluate_clifford_split_compares_scorer_and_hammer(fake_config: Path) -
 
     size_metrics = metrics["qubits"][str(FAKE_CLIFFORD_QUBITS)]
     combined = f"shared_scorer{THEN_HAMMER_SUFFIX}"
-    assert set(size_metrics["baselines"]) == {"identity", "oracle", "hammer"}
+    assert set(size_metrics["baselines"]) == {"identity", "oracle", "hammer", "hammer_twice"}
     assert set(size_metrics["models"]) == {"shared_scorer", combined}
     assert size_metrics["baselines"]["identity"]["median"] == 0.0
     assert size_metrics["baselines"]["oracle"]["median"] == pytest.approx(-1.0)
-    assert size_metrics["comparisons"][combined]["baseline"] == "hammer"
+    assert size_metrics["comparisons"][combined]["baseline"] in {"hammer", "hammer_twice"}
     assert len(changes[FAKE_CLIFFORD_QUBITS]["shared_scorer"]) == 2 * size_metrics["num_circuits"]

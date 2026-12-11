@@ -386,10 +386,11 @@ def evaluate_clifford_size(
     """Evaluate HAMMER and the size-independent models on Clifford circuits of one size.
 
     Only baselines that work without 2**num_qubits vectors take part: no correction, the
-    oracle and HAMMER. Repolarizer and MIX subtract rate / 2**num_qubits from every
-    bitstring, which changes nothing at these sizes, and readout inversion spreads every
-    shot over 2**num_qubits bitstrings. Every model is also evaluated followed by HAMMER,
-    as NAME_hammer: HAMMER applied to the shots the model corrected.
+    oracle, HAMMER and HAMMER applied twice. Repolarizer and MIX subtract
+    rate / 2**num_qubits from every bitstring, which changes nothing at these sizes, and
+    readout inversion spreads every shot over 2**num_qubits bitstrings. Every model is
+    also evaluated followed by HAMMER, as NAME_hammer: HAMMER applied to the shots the
+    model corrected.
 
     Args:
         config: Full config.
@@ -414,6 +415,7 @@ def evaluate_clifford_size(
         "identity": [noisy_support_mass(circuit) for circuit in circuits],
         "oracle": [oracle_support_mass(circuit, rng) for circuit in circuits],
         "hammer": [hammer_support_mass(circuit, device) for circuit in circuits],
+        "hammer_twice": [hammer_support_mass(circuit, device, passes=2) for circuit in circuits],
     }
     noisy_distances = _support_distances(baseline_masses["identity"], circuits)
     metrics: dict[str, Any] = {"num_circuits": len(circuits), "baselines": {}, "models": {}}

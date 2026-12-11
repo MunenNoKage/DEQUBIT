@@ -293,6 +293,17 @@ def test_sparse_hammer_matches_the_dense_one() -> None:
     np.testing.assert_allclose(mass, dense[0, circuit.target_bitstrings[:, 0]], rtol=1e-6)
 
 
+def test_two_hammer_passes_match_the_dense_hammer_applied_twice() -> None:
+    """The second pass corrects the output of the first, as the dense HAMMER run twice."""
+    circuit = random_circuit()
+    once = hammer_correction((dense_counts(circuit) / circuit.num_shots).numpy())
+    twice = hammer_correction(once)
+
+    mass = hammer_support_mass(circuit, CPU, passes=2)
+
+    np.testing.assert_allclose(mass, twice[0, circuit.target_bitstrings[:, 0]], rtol=1e-6)
+
+
 def test_sparse_hammer_beyond_one_word_matches_algorithm_1() -> None:
     """On 70 qubits HAMMER agrees with a direct implementation on Python integers."""
     circuit = wide_circuit([1, 30, 62, 63, 66, 69])
