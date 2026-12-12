@@ -1,0 +1,4354 @@
+{
+  "split": "test",
+  "environment": {
+    "python": "3.13.7",
+    "numpy": "2.5.3",
+    "torch": "2.14.0+cu130",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU"
+  },
+  "qubits": {
+    "11": {
+      "num_circuits": 60,
+      "baselines": {
+        "identity": {
+          "median": 0.0,
+          "first_quartile": 0.0,
+          "third_quartile": 0.0,
+          "improved_fraction": 0.0,
+          "mean_support_probability": 0.748457392939815
+        },
+        "oracle": {
+          "median": -0.9950342696323136,
+          "first_quartile": -0.9971410718050958,
+          "third_quartile": -0.9923635767286308,
+          "improved_fraction": 1.0,
+          "mean_support_probability": 1.0
+        },
+        "hammer": {
+          "median": -0.9002122262388899,
+          "first_quartile": -0.9634119978192003,
+          "third_quartile": -0.8868260645536381,
+          "improved_fraction": 1.0,
+          "mean_support_probability": 0.9906079362608576
+        },
+        "hammer_twice": {
+          "median": -0.7829052279296833,
+          "first_quartile": -0.9483409666743537,
+          "third_quartile": -0.7333026594567875,
+          "improved_fraction": 1.0,
+          "mean_support_probability": 0.9999845298848926
+        }
+      },
+      "models": {
+        "shared_scorer": {
+          "inference": "expected",
+          "median_mean": -0.8831799970387382,
+          "median_std": 7.483878699802604e-05,
+          "seeds": {
+            "0": {
+              "expected": {
+                "median": -0.8830823589202916,
+                "first_quartile": -0.9733576768533607,
+                "third_quartile": -0.798442151940485,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.9647098626030817
+              },
+              "sample": {
+                "median": -0.8830165142857642,
+                "first_quartile": -0.9733927592752347,
+                "third_quartile": -0.7985113782163917,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.9647106481481482
+              }
+            },
+            "1": {
+              "expected": {
+                "median": -0.8832377536637279,
+                "first_quartile": -0.9734152370396785,
+                "third_quartile": -0.7986043835097046,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.9647307544284396
+              },
+              "sample": {
+                "median": -0.8832458150175808,
+                "first_quartile": -0.9736143496163833,
+                "third_quartile": -0.7986309287065487,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.9647309027777778
+              }
+            },
+            "2": {
+              "expected": {
+                "median": -0.883094639486393,
+                "first_quartile": -0.9729928839929087,
+                "third_quartile": -0.7982677329222622,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.9646783065795898
+              },
+              "sample": {
+                "median": -0.8830740471296878,
+                "first_quartile": -0.9730436264539614,
+                "third_quartile": -0.7983322409560614,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.9646809895833335
+              }
+            },
+            "3": {
+              "expected": {
+                "median": -0.8832444698362543,
+                "first_quartile": -0.9696327794017604,
+                "third_quartile": -0.7986174109094089,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.9647387780083551
+              },
+              "sample": {
+                "median": -0.8832458150175808,
+                "first_quartile": -0.9667272373008803,
+                "third_quartile": -0.7986309287065488,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.9647395833333335
+              }
+            },
+            "4": {
+              "expected": {
+                "median": -0.8832407632870244,
+                "first_quartile": -0.9734747465320545,
+                "third_quartile": -0.7986170859857556,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.9647372923956978
+              },
+              "sample": {
+                "median": -0.8832458150175808,
+                "first_quartile": -0.9736034894947494,
+                "third_quartile": -0.7986309287065488,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.9647386791087964
+              }
+            }
+          }
+        },
+        "shared_scorer_hammer": {
+          "inference": "sample",
+          "median_mean": -0.8970557496121705,
+          "median_std": 0.009755831910518075,
+          "seeds": {
+            "0": {
+              "sample": {
+                "median": -0.898395446017298,
+                "first_quartile": -0.9749501777267358,
+                "third_quartile": -0.8842494408513595,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.9990851036846939
+              }
+            },
+            "1": {
+              "sample": {
+                "median": -0.9017121106545136,
+                "first_quartile": -0.9781550698706672,
+                "third_quartile": -0.8840570600520714,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.9990884253216792
+              }
+            },
+            "2": {
+              "sample": {
+                "median": -0.9034000483505451,
+                "first_quartile": -0.9749301198800009,
+                "third_quartile": -0.8882724814008223,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.9993737803895624
+              }
+            },
+            "3": {
+              "sample": {
+                "median": -0.8779238495109971,
+                "first_quartile": -0.9739386711004976,
+                "third_quartile": -0.8602063457609905,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.9987892395334901
+              }
+            },
+            "4": {
+              "sample": {
+                "median": -0.9038472935274987,
+                "first_quartile": -0.9747129475863882,
+                "third_quartile": -0.8943182893886072,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.999051615239824
+              }
+            }
+          }
+        }
+      },
+      "circuit_types": {
+        "bv": {
+          "identity": {
+            "median": 0.0,
+            "first_quartile": 0.0,
+            "third_quartile": 0.0,
+            "improved_fraction": 0.0
+          },
+          "oracle": {
+            "median": -0.9956535660621625,
+            "first_quartile": -0.9973164853765832,
+            "third_quartile": -0.9933229334645907,
+            "improved_fraction": 1.0
+          },
+          "hammer": {
+            "median": -0.9002122262388899,
+            "first_quartile": -0.9092482305333762,
+            "third_quartile": -0.8886396982855911,
+            "improved_fraction": 1.0
+          },
+          "hammer_twice": {
+            "median": -0.7829052279296833,
+            "first_quartile": -0.8080547554401634,
+            "third_quartile": -0.7568481892376908,
+            "improved_fraction": 1.0
+          },
+          "shared_scorer": {
+            "median": -0.7625659576142418,
+            "first_quartile": -0.7982670333048765,
+            "third_quartile": -0.6868993854399275,
+            "improved_fraction": 1.0
+          },
+          "shared_scorer_hammer": {
+            "median": -0.8964698363764511,
+            "first_quartile": -0.9138816627598644,
+            "third_quartile": -0.864558395722415,
+            "improved_fraction": 1.0
+          }
+        },
+        "ghz": {
+          "identity": {
+            "median": 0.0,
+            "first_quartile": 0.0,
+            "third_quartile": 0.0,
+            "improved_fraction": 0.0
+          },
+          "oracle": {
+            "median": -0.992262948483637,
+            "first_quartile": -0.9949602268197396,
+            "third_quartile": -0.98789968599507,
+            "improved_fraction": 1.0
+          },
+          "hammer": {
+            "median": -0.9750635919604197,
+            "first_quartile": -0.9771206651293158,
+            "third_quartile": -0.9634176075148417,
+            "improved_fraction": 1.0
+          },
+          "hammer_twice": {
+            "median": -0.9728233982159724,
+            "first_quartile": -0.9826695197494747,
+            "third_quartile": -0.9492277491068788,
+            "improved_fraction": 1.0
+          },
+          "shared_scorer": {
+            "median": -0.8795973877433003,
+            "first_quartile": -0.8878026184782207,
+            "third_quartile": -0.8697018279443243,
+            "improved_fraction": 1.0
+          },
+          "shared_scorer_hammer": {
+            "median": -0.9880780238687935,
+            "first_quartile": -0.9950901387500941,
+            "third_quartile": -0.9764428223359453,
+            "improved_fraction": 1.0
+          }
+        },
+        "hidden_shift": {
+          "identity": {
+            "median": 0.0,
+            "first_quartile": 0.0,
+            "third_quartile": 0.0,
+            "improved_fraction": 0.0
+          },
+          "oracle": {
+            "median": -0.9959898797632143,
+            "first_quartile": -0.9984115995630648,
+            "third_quartile": -0.9940117649005599,
+            "improved_fraction": 1.0
+          },
+          "hammer": {
+            "median": -0.8864787686394826,
+            "first_quartile": -0.8884492696032684,
+            "third_quartile": -0.8808163318694756,
+            "improved_fraction": 1.0
+          },
+          "hammer_twice": {
+            "median": -0.7324091376491395,
+            "first_quartile": -0.7367676156550089,
+            "third_quartile": -0.7219077787656535,
+            "improved_fraction": 1.0
+          },
+          "shared_scorer": {
+            "median": -0.97376591813918,
+            "first_quartile": -0.9746475873371931,
+            "third_quartile": -0.9732573845061473,
+            "improved_fraction": 1.0
+          },
+          "shared_scorer_hammer": {
+            "median": -0.886926328197637,
+            "first_quartile": -0.8938254238477473,
+            "third_quartile": -0.8765591401316642,
+            "improved_fraction": 1.0
+          }
+        }
+      },
+      "median_intervals": {
+        "identity": [
+          0.0,
+          0.0
+        ],
+        "oracle": [
+          -0.9958747665986365,
+          -0.9937792984388754
+        ],
+        "hammer": [
+          -0.9134963600377236,
+          -0.8928059198352993
+        ],
+        "hammer_twice": [
+          -0.8192012926589781,
+          -0.7465914894338245
+        ],
+        "shared_scorer": [
+          -0.9292251368303397,
+          -0.8699808435858266
+        ],
+        "shared_scorer_hammer": [
+          -0.923994292384031,
+          -0.8896358732054314
+        ]
+      },
+      "comparisons": {
+        "shared_scorer": {
+          "baseline": "hammer",
+          "median_difference": 0.07774834720430618,
+          "difference_low": -0.062401182222635576,
+          "difference_high": 0.09705425045837446,
+          "first_better_fraction": 0.38333333333333336,
+          "wilcoxon_p": 0.0031572006421419917
+        },
+        "shared_scorer_hammer": {
+          "baseline": "hammer",
+          "median_difference": -0.0023135329043322828,
+          "difference_low": -0.011805228848076998,
+          "difference_high": 0.0016208230325920892,
+          "first_better_fraction": 0.6,
+          "wilcoxon_p": 0.1709185921915662
+        }
+      }
+    },
+    "13": {
+      "num_circuits": 60,
+      "baselines": {
+        "identity": {
+          "median": 0.0,
+          "first_quartile": 0.0,
+          "third_quartile": 0.0,
+          "improved_fraction": 0.0,
+          "mean_support_probability": 0.7194907407407406
+        },
+        "oracle": {
+          "median": -0.9954958860991712,
+          "first_quartile": -0.9974206933780773,
+          "third_quartile": -0.9930479349172471,
+          "improved_fraction": 1.0,
+          "mean_support_probability": 1.0
+        },
+        "hammer": {
+          "median": -0.9151525103866078,
+          "first_quartile": -0.9661078324790443,
+          "third_quartile": -0.9072723664067757,
+          "improved_fraction": 1.0,
+          "mean_support_probability": 0.989340033237182
+        },
+        "hammer_twice": {
+          "median": -0.8283180219538708,
+          "first_quartile": -0.9526854971773602,
+          "third_quartile": -0.7936352911528592,
+          "improved_fraction": 1.0,
+          "mean_support_probability": 0.9999810308433364
+        }
+      },
+      "models": {
+        "shared_scorer": {
+          "inference": "expected",
+          "median_mean": -0.8557718823787741,
+          "median_std": 0.00017086781592122718,
+          "seeds": {
+            "0": {
+              "expected": {
+                "median": -0.8556891398153741,
+                "first_quartile": -0.9685545273915384,
+                "third_quartile": -0.7635478980988382,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.9514581454241718
+              },
+              "sample": {
+                "median": -0.8557503795835312,
+                "first_quartile": -0.9685383323006677,
+                "third_quartile": -0.7635881104620119,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.9514597800925929
+              }
+            },
+            "1": {
+              "expected": {
+                "median": -0.8559043137204074,
+                "first_quartile": -0.9686695548771964,
+                "third_quartile": -0.7636331481413342,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.9514792025530779
+              },
+              "sample": {
+                "median": -0.8559094151748681,
+                "first_quartile": -0.9686638880891137,
+                "third_quartile": -0.7636762718594162,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.9514802155671298
+              }
+            },
+            "2": {
+              "expected": {
+                "median": -0.8554717137079624,
+                "first_quartile": -0.9673573898038784,
+                "third_quartile": -0.7620517780644751,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.9512770221851491
+              },
+              "sample": {
+                "median": -0.8556170420152929,
+                "first_quartile": -0.9673747167263492,
+                "third_quartile": -0.7622676220297671,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.9512839988425926
+              }
+            },
+            "3": {
+              "expected": {
+                "median": -0.8559049753917726,
+                "first_quartile": -0.9681286688365833,
+                "third_quartile": -0.7637832520690835,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.9515054215325248
+              },
+              "sample": {
+                "median": -0.8558822190911041,
+                "first_quartile": -0.9682823910297833,
+                "third_quartile": -0.7637898414823101,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.9515051721643519
+              }
+            },
+            "4": {
+              "expected": {
+                "median": -0.8558892692583551,
+                "first_quartile": -0.9686554884155192,
+                "third_quartile": -0.7637139538781925,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.9514923081574619
+              },
+              "sample": {
+                "median": -0.8558822190911041,
+                "first_quartile": -0.96863488801178,
+                "third_quartile": -0.7637813720738136,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.9514903428819445
+              }
+            }
+          }
+        },
+        "shared_scorer_hammer": {
+          "inference": "sample",
+          "median_mean": -0.9204744446378653,
+          "median_std": 0.005234903405793998,
+          "seeds": {
+            "0": {
+              "sample": {
+                "median": -0.9210548136050805,
+                "first_quartile": -0.9841644571222579,
+                "third_quartile": -0.9067436093989456,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.9981460036688877
+              }
+            },
+            "1": {
+              "sample": {
+                "median": -0.9217861386266275,
+                "first_quartile": -0.9839288485809302,
+                "third_quartile": -0.9101219932797715,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.9981066610968317
+              }
+            },
+            "2": {
+              "sample": {
+                "median": -0.9237446554353939,
+                "first_quartile": -0.9837951722456315,
+                "third_quartile": -0.9117295388353144,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.9983034702830309
+              }
+            },
+            "3": {
+              "sample": {
+                "median": -0.9104453253071736,
+                "first_quartile": -0.9833293252876393,
+                "third_quartile": -0.8740874618450046,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.997541686627846
+              }
+            },
+            "4": {
+              "sample": {
+                "median": -0.9253412902150518,
+                "first_quartile": -0.9839590683043307,
+                "third_quartile": -0.9153665737953104,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.9978857418796816
+              }
+            }
+          }
+        }
+      },
+      "circuit_types": {
+        "bv": {
+          "identity": {
+            "median": 0.0,
+            "first_quartile": 0.0,
+            "third_quartile": 0.0,
+            "improved_fraction": 0.0
+          },
+          "oracle": {
+            "median": -0.9961275907035813,
+            "first_quartile": -0.9976000917342864,
+            "third_quartile": -0.9945269975003063,
+            "improved_fraction": 1.0
+          },
+          "hammer": {
+            "median": -0.914613454679708,
+            "first_quartile": -0.9229350488670888,
+            "third_quartile": -0.9048798117961757,
+            "improved_fraction": 1.0
+          },
+          "hammer_twice": {
+            "median": -0.8283180219538708,
+            "first_quartile": -0.849907868278144,
+            "third_quartile": -0.8083854472284526,
+            "improved_fraction": 1.0
+          },
+          "shared_scorer": {
+            "median": -0.7048370124873672,
+            "first_quartile": -0.7560329896048703,
+            "third_quartile": -0.6662577161454042,
+            "improved_fraction": 1.0
+          },
+          "shared_scorer_hammer": {
+            "median": -0.9137724217007313,
+            "first_quartile": -0.9246844659933864,
+            "third_quartile": -0.8848592878278319,
+            "improved_fraction": 1.0
+          }
+        },
+        "ghz": {
+          "identity": {
+            "median": 0.0,
+            "first_quartile": 0.0,
+            "third_quartile": 0.0,
+            "improved_fraction": 0.0
+          },
+          "oracle": {
+            "median": -0.9927209590097374,
+            "first_quartile": -0.9952122313518856,
+            "third_quartile": -0.9886761184057051,
+            "improved_fraction": 1.0
+          },
+          "hammer": {
+            "median": -0.9744501240833554,
+            "first_quartile": -0.9768867837640364,
+            "third_quartile": -0.9663258773281272,
+            "improved_fraction": 1.0
+          },
+          "hammer_twice": {
+            "median": -0.9689596515285455,
+            "first_quartile": -0.9751989106666717,
+            "third_quartile": -0.9531493920900546,
+            "improved_fraction": 1.0
+          },
+          "shared_scorer": {
+            "median": -0.8536352674223396,
+            "first_quartile": -0.8572592944097173,
+            "third_quartile": -0.8502074399827181,
+            "improved_fraction": 1.0
+          },
+          "shared_scorer_hammer": {
+            "median": -0.986909475805767,
+            "first_quartile": -0.9922215821100158,
+            "third_quartile": -0.9840497548421263,
+            "improved_fraction": 1.0
+          }
+        },
+        "hidden_shift": {
+          "identity": {
+            "median": 0.0,
+            "first_quartile": 0.0,
+            "third_quartile": 0.0,
+            "improved_fraction": 0.0
+          },
+          "oracle": {
+            "median": -0.996422378144739,
+            "first_quartile": -0.9985877977361985,
+            "third_quartile": -0.9946275664563742,
+            "improved_fraction": 1.0
+          },
+          "hammer": {
+            "median": -0.9080069659346119,
+            "first_quartile": -0.9101572078873763,
+            "third_quartile": -0.8964032526324364,
+            "improved_fraction": 1.0
+          },
+          "hammer_twice": {
+            "median": -0.7923866767593454,
+            "first_quartile": -0.7962332674571461,
+            "third_quartile": -0.7709331881249575,
+            "improved_fraction": 1.0
+          },
+          "shared_scorer": {
+            "median": -0.9695671184737438,
+            "first_quartile": -0.969955198861148,
+            "third_quartile": -0.9683462469411556,
+            "improved_fraction": 1.0
+          },
+          "shared_scorer_hammer": {
+            "median": -0.9124137152696405,
+            "first_quartile": -0.9195942191021579,
+            "third_quartile": -0.9061246817222982,
+            "improved_fraction": 1.0
+          }
+        }
+      },
+      "median_intervals": {
+        "identity": [
+          0.0,
+          0.0
+        ],
+        "oracle": [
+          -0.99628049019224,
+          -0.9945348252084245
+        ],
+        "hammer": [
+          -0.9261408677200534,
+          -0.9109861945118488
+        ],
+        "hammer_twice": [
+          -0.857190407404994,
+          -0.8014138854074113
+        ],
+        "shared_scorer": [
+          -0.8807173917506026,
+          -0.8483770212060066
+        ],
+        "shared_scorer_hammer": [
+          -0.9281409194312847,
+          -0.9148845915756703
+        ]
+      },
+      "comparisons": {
+        "shared_scorer": {
+          "baseline": "hammer",
+          "median_difference": 0.11577155197242267,
+          "difference_low": 0.07669964297151899,
+          "difference_high": 0.12323305494138365,
+          "first_better_fraction": 0.36666666666666664,
+          "wilcoxon_p": 1.181840869368497e-06
+        },
+        "shared_scorer_hammer": {
+          "baseline": "hammer",
+          "median_difference": -0.008660232756561415,
+          "difference_low": -0.010918428849368,
+          "difference_high": -0.0012189276613503441,
+          "first_better_fraction": 0.65,
+          "wilcoxon_p": 0.04292481474489164
+        }
+      }
+    },
+    "16": {
+      "num_circuits": 60,
+      "baselines": {
+        "identity": {
+          "median": 0.0,
+          "first_quartile": 0.0,
+          "third_quartile": 0.0,
+          "improved_fraction": 0.0,
+          "mean_support_probability": 0.6348128255208334
+        },
+        "oracle": {
+          "median": -0.9979487862347549,
+          "first_quartile": -1.0,
+          "third_quartile": -0.9956758174318153,
+          "improved_fraction": 1.0,
+          "mean_support_probability": 1.0
+        },
+        "hammer": {
+          "median": -0.9405767503788918,
+          "first_quartile": -0.9684755997132095,
+          "third_quartile": -0.935682230648298,
+          "improved_fraction": 1.0,
+          "mean_support_probability": 0.9831836722505656
+        },
+        "hammer_twice": {
+          "median": -0.9813918287248319,
+          "first_quartile": -0.9997772329682968,
+          "third_quartile": -0.8791468897056589,
+          "improved_fraction": 1.0,
+          "mean_support_probability": 0.9999556024317133
+        }
+      },
+      "models": {
+        "shared_scorer": {
+          "inference": "expected",
+          "median_mean": -0.8440200582139749,
+          "median_std": 0.0010539012525418955,
+          "seeds": {
+            "0": {
+              "expected": {
+                "median": -0.8423991749124429,
+                "first_quartile": -0.9089863374134365,
+                "third_quartile": -0.7677273164890128,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.9379883010299116
+              },
+              "sample": {
+                "median": -0.842368902301019,
+                "first_quartile": -0.9092752961850828,
+                "third_quartile": -0.7677318121800057,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.9379899088541669
+              }
+            },
+            "1": {
+              "expected": {
+                "median": -0.8453928330005227,
+                "first_quartile": -0.9117733038243272,
+                "third_quartile": -0.767921992553583,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.9389128437748661
+              },
+              "sample": {
+                "median": -0.8454866963480185,
+                "first_quartile": -0.9118952661756998,
+                "third_quartile": -0.767916926062066,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.9389256004050928
+              }
+            },
+            "2": {
+              "expected": {
+                "median": -0.8437424234094216,
+                "first_quartile": -0.8738742001189013,
+                "third_quartile": -0.7666414651936144,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.9338345457006384
+              },
+              "sample": {
+                "median": -0.8439237239334489,
+                "first_quartile": -0.8726524703555898,
+                "third_quartile": -0.766556464089927,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.9338156467013888
+              }
+            },
+            "3": {
+              "expected": {
+                "median": -0.8449257680551944,
+                "first_quartile": -0.9012356617858492,
+                "third_quartile": -0.7679028863697861,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.9379155936064545
+              },
+              "sample": {
+                "median": -0.8448477676446213,
+                "first_quartile": -0.9016999490364366,
+                "third_quartile": -0.7678970089173878,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.9379038266782408
+              }
+            },
+            "4": {
+              "expected": {
+                "median": -0.843640091692293,
+                "first_quartile": -0.9182205533674515,
+                "third_quartile": -0.7678148740846159,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.9394101319489657
+              },
+              "sample": {
+                "median": -0.8437062917314431,
+                "first_quartile": -0.9181251310668095,
+                "third_quartile": -0.7678275564069019,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.9394088179976853
+              }
+            }
+          }
+        },
+        "shared_scorer_hammer": {
+          "inference": "sample",
+          "median_mean": -0.9887105612550234,
+          "median_std": 0.0012304829796153732,
+          "seeds": {
+            "0": {
+              "sample": {
+                "median": -0.9896313516287681,
+                "first_quartile": -0.999189677612097,
+                "third_quartile": -0.9401397922528609,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.9986512247169768
+              }
+            },
+            "1": {
+              "sample": {
+                "median": -0.9885136534636687,
+                "first_quartile": -0.9992180661266119,
+                "third_quartile": -0.9433421885620005,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.9985349271257007
+              }
+            },
+            "2": {
+              "sample": {
+                "median": -0.988945854139043,
+                "first_quartile": -0.9985231873337743,
+                "third_quartile": -0.9442974722130077,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.9985610911399782
+              }
+            },
+            "3": {
+              "sample": {
+                "median": -0.9864747783880159,
+                "first_quartile": -0.9988336540970707,
+                "third_quartile": -0.9126429674505193,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.998001427513058
+              }
+            },
+            "4": {
+              "sample": {
+                "median": -0.9899871686556223,
+                "first_quartile": -0.9994198515951795,
+                "third_quartile": -0.9401789550195228,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.9983455217159751
+              }
+            }
+          }
+        }
+      },
+      "circuit_types": {
+        "bv": {
+          "identity": {
+            "median": 0.0,
+            "first_quartile": 0.0,
+            "third_quartile": 0.0,
+            "improved_fraction": 0.0
+          },
+          "oracle": {
+            "median": -0.9967212939038659,
+            "first_quartile": -0.9975953137753615,
+            "third_quartile": -0.9946913709591799,
+            "improved_fraction": 1.0
+          },
+          "hammer": {
+            "median": -0.9278732045198665,
+            "first_quartile": -0.9353071356794815,
+            "third_quartile": -0.9233959385048476,
+            "improved_fraction": 1.0
+          },
+          "hammer_twice": {
+            "median": -0.8652851061819775,
+            "first_quartile": -0.8754171624097771,
+            "third_quartile": -0.8539695527085573,
+            "improved_fraction": 1.0
+          },
+          "shared_scorer": {
+            "median": -0.7416007672803185,
+            "first_quartile": -0.7562371092118296,
+            "third_quartile": -0.6841887708117521,
+            "improved_fraction": 1.0
+          },
+          "shared_scorer_hammer": {
+            "median": -0.9322272614341434,
+            "first_quartile": -0.9398616110829909,
+            "third_quartile": -0.9191210980076393,
+            "improved_fraction": 1.0
+          }
+        },
+        "ghz": {
+          "identity": {
+            "median": 0.0,
+            "first_quartile": 0.0,
+            "third_quartile": 0.0,
+            "improved_fraction": 0.0
+          },
+          "oracle": {
+            "median": -0.9961035315020065,
+            "first_quartile": -0.9985083952802044,
+            "third_quartile": -0.994255468778471,
+            "improved_fraction": 1.0
+          },
+          "hammer": {
+            "median": -0.973232530059015,
+            "first_quartile": -0.973573557630788,
+            "third_quartile": -0.9689110422015792,
+            "improved_fraction": 1.0
+          },
+          "hammer_twice": {
+            "median": -0.9813918287248319,
+            "first_quartile": -0.9878633674808046,
+            "third_quartile": -0.9638327832068178,
+            "improved_fraction": 1.0
+          },
+          "shared_scorer": {
+            "median": -0.8431557823430671,
+            "first_quartile": -0.8506670808967434,
+            "third_quartile": -0.8356173824119566,
+            "improved_fraction": 1.0
+          },
+          "shared_scorer_hammer": {
+            "median": -0.9887645169626167,
+            "first_quartile": -0.9935442644389092,
+            "third_quartile": -0.9836817019350051,
+            "improved_fraction": 1.0
+          }
+        },
+        "hidden_shift": {
+          "identity": {
+            "median": 0.0,
+            "first_quartile": 0.0,
+            "third_quartile": 0.0,
+            "improved_fraction": 0.0
+          },
+          "oracle": {
+            "median": -1.0,
+            "first_quartile": -1.0,
+            "third_quartile": -1.0,
+            "improved_fraction": 1.0
+          },
+          "hammer": {
+            "median": -0.9408404316730758,
+            "first_quartile": -0.9426867326159484,
+            "third_quartile": -0.9399459535661272,
+            "improved_fraction": 1.0
+          },
+          "hammer_twice": {
+            "median": -0.99978842043178,
+            "first_quartile": -0.9998152020194635,
+            "third_quartile": -0.9997774974087338,
+            "improved_fraction": 1.0
+          },
+          "shared_scorer": {
+            "median": -0.9118175887432781,
+            "first_quartile": -0.9178962170092723,
+            "third_quartile": -0.9037974315545845,
+            "improved_fraction": 1.0
+          },
+          "shared_scorer_hammer": {
+            "median": -0.9992623851755402,
+            "first_quartile": -0.9993781066634465,
+            "third_quartile": -0.9989575491454848,
+            "improved_fraction": 1.0
+          }
+        }
+      },
+      "median_intervals": {
+        "identity": [
+          0.0,
+          0.0
+        ],
+        "oracle": [
+          -0.9997273941607829,
+          -0.9968637808920733
+        ],
+        "hammer": [
+          -0.942775373944031,
+          -0.9396847512549508
+        ],
+        "hammer_twice": [
+          -0.9894892158396658,
+          -0.9479244580913052
+        ],
+        "shared_scorer": [
+          -0.8551269537819042,
+          -0.8316506541537976
+        ],
+        "shared_scorer_hammer": [
+          -0.9965794143086943,
+          -0.9812419866283848
+        ]
+      },
+      "comparisons": {
+        "shared_scorer": {
+          "baseline": "hammer_twice",
+          "median_difference": 0.1088619481888406,
+          "difference_low": 0.0951874190108406,
+          "difference_high": 0.12368000475725155,
+          "first_better_fraction": 0.016666666666666666,
+          "wilcoxon_p": 1.803038630963684e-11
+        },
+        "shared_scorer_hammer": {
+          "baseline": "hammer_twice",
+          "median_difference": -0.008612565346841183,
+          "difference_low": -0.03468856946231064,
+          "difference_high": 0.00042057747216395214,
+          "first_better_fraction": 0.5833333333333334,
+          "wilcoxon_p": 1.831893713570168e-05
+        }
+      }
+    },
+    "20": {
+      "num_circuits": 60,
+      "baselines": {
+        "identity": {
+          "median": 0.0,
+          "first_quartile": 0.0,
+          "third_quartile": 0.0,
+          "improved_fraction": 0.0,
+          "mean_support_probability": 0.5090729890046297
+        },
+        "oracle": {
+          "median": -0.9985883704319662,
+          "first_quartile": -1.0,
+          "third_quartile": -0.997075911421567,
+          "improved_fraction": 1.0,
+          "mean_support_probability": 1.0
+        },
+        "hammer": {
+          "median": -0.9351139620591722,
+          "first_quartile": -0.9576969059308104,
+          "third_quartile": -0.9327918028014639,
+          "improved_fraction": 1.0,
+          "mean_support_probability": 0.9698708824423918
+        },
+        "hammer_twice": {
+          "median": -0.9899186068749106,
+          "first_quartile": -0.9997656777931171,
+          "third_quartile": -0.9261350861135045,
+          "improved_fraction": 1.0,
+          "mean_support_probability": 0.9998903368964923
+        }
+      },
+      "models": {
+        "shared_scorer": {
+          "inference": "expected",
+          "median_mean": -0.8223062303335043,
+          "median_std": 0.005459427901002643,
+          "seeds": {
+            "0": {
+              "expected": {
+                "median": -0.818706010762702,
+                "first_quartile": -0.8773623832356354,
+                "third_quartile": -0.7298122504075105,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.8973795368053296
+              },
+              "sample": {
+                "median": -0.8188631443810637,
+                "first_quartile": -0.8772917729166668,
+                "third_quartile": -0.7298040538543078,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.8973797381365739
+              }
+            },
+            "1": {
+              "expected": {
+                "median": -0.831270961757285,
+                "first_quartile": -0.8786554562492043,
+                "third_quartile": -0.7304632965252866,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.8993565361588091
+              },
+              "sample": {
+                "median": -0.8313057355776243,
+                "first_quartile": -0.8784683541408252,
+                "third_quartile": -0.7304319694043448,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.8993883825231481
+              }
+            },
+            "2": {
+              "expected": {
+                "median": -0.817095386162815,
+                "first_quartile": -0.8334174701668684,
+                "third_quartile": -0.7263165789971723,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.8893702153806333
+              },
+              "sample": {
+                "median": -0.8173768617995141,
+                "first_quartile": -0.8326514263478102,
+                "third_quartile": -0.7261470716601138,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.8893220124421297
+              }
+            },
+            "3": {
+              "expected": {
+                "median": -0.8184522235599128,
+                "first_quartile": -0.8692704697748057,
+                "third_quartile": -0.7294325728837172,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.8968008126152888
+              },
+              "sample": {
+                "median": -0.8182473209087455,
+                "first_quartile": -0.869472556497751,
+                "third_quartile": -0.7293792537462978,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.8968041087962964
+              }
+            },
+            "4": {
+              "expected": {
+                "median": -0.8260065694248073,
+                "first_quartile": -0.8739176653918924,
+                "third_quartile": -0.7284390469949289,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.8979299192075376
+              },
+              "sample": {
+                "median": -0.8264914069314494,
+                "first_quartile": -0.8735231224417395,
+                "third_quartile": -0.7286413945774264,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.8979260706018518
+              }
+            }
+          }
+        },
+        "shared_scorer_hammer": {
+          "inference": "sample",
+          "median_mean": -0.9922702809040626,
+          "median_std": 0.0027350196882171074,
+          "seeds": {
+            "0": {
+              "sample": {
+                "median": -0.9947752104755145,
+                "first_quartile": -0.9990173697854918,
+                "third_quartile": -0.9657395398291155,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.9978671227494473
+              }
+            },
+            "1": {
+              "sample": {
+                "median": -0.9940874353143337,
+                "first_quartile": -0.9990525920228629,
+                "third_quartile": -0.9666277906720787,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.9978427076019276
+              }
+            },
+            "2": {
+              "sample": {
+                "median": -0.9945853630826869,
+                "first_quartile": -0.9979637559622443,
+                "third_quartile": -0.9658108447461856,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.9974395099393172
+              }
+            },
+            "3": {
+              "sample": {
+                "median": -0.9884830037060679,
+                "first_quartile": -0.9987322590013777,
+                "third_quartile": -0.9436354953219805,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.9968708017013146
+              }
+            },
+            "4": {
+              "sample": {
+                "median": -0.9894203919417099,
+                "first_quartile": -0.9989801837347818,
+                "third_quartile": -0.9623080115304784,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.9974770407993903
+              }
+            }
+          }
+        }
+      },
+      "circuit_types": {
+        "bv": {
+          "identity": {
+            "median": 0.0,
+            "first_quartile": 0.0,
+            "third_quartile": 0.0,
+            "improved_fraction": 0.0
+          },
+          "oracle": {
+            "median": -0.9975439335548781,
+            "first_quartile": -0.998383733069025,
+            "third_quartile": -0.9964884033267569,
+            "improved_fraction": 1.0
+          },
+          "hammer": {
+            "median": -0.9297951182764829,
+            "first_quartile": -0.9336597513910594,
+            "third_quartile": -0.9223746279378215,
+            "improved_fraction": 1.0
+          },
+          "hammer_twice": {
+            "median": -0.9218197140858513,
+            "first_quartile": -0.925954333938223,
+            "third_quartile": -0.9154361069989749,
+            "improved_fraction": 1.0
+          },
+          "shared_scorer": {
+            "median": -0.6910481475151865,
+            "first_quartile": -0.7231209689518961,
+            "third_quartile": -0.6618591861983327,
+            "improved_fraction": 1.0
+          },
+          "shared_scorer_hammer": {
+            "median": -0.9587897568145373,
+            "first_quartile": -0.96346329004783,
+            "third_quartile": -0.95341092277044,
+            "improved_fraction": 1.0
+          }
+        },
+        "ghz": {
+          "identity": {
+            "median": 0.0,
+            "first_quartile": 0.0,
+            "third_quartile": 0.0,
+            "improved_fraction": 0.0
+          },
+          "oracle": {
+            "median": -0.9974063392613306,
+            "first_quartile": -0.9989608346826087,
+            "third_quartile": -0.9960316508436049,
+            "improved_fraction": 1.0
+          },
+          "hammer": {
+            "median": -0.9581834392313772,
+            "first_quartile": -0.958537344583448,
+            "third_quartile": -0.9577685870433779,
+            "improved_fraction": 1.0
+          },
+          "hammer_twice": {
+            "median": -0.9899186068749106,
+            "first_quartile": -0.9940506086238333,
+            "third_quartile": -0.9795704273188752,
+            "improved_fraction": 1.0
+          },
+          "shared_scorer": {
+            "median": -0.8222840059757723,
+            "first_quartile": -0.830678583830359,
+            "third_quartile": -0.8033067528702578,
+            "improved_fraction": 1.0
+          },
+          "shared_scorer_hammer": {
+            "median": -0.9922160810515533,
+            "first_quartile": -0.9959401798516128,
+            "third_quartile": -0.9864103641257932,
+            "improved_fraction": 1.0
+          }
+        },
+        "hidden_shift": {
+          "identity": {
+            "median": 0.0,
+            "first_quartile": 0.0,
+            "third_quartile": 0.0,
+            "improved_fraction": 0.0
+          },
+          "oracle": {
+            "median": -1.0,
+            "first_quartile": -1.0,
+            "third_quartile": -1.0,
+            "improved_fraction": 1.0
+          },
+          "hammer": {
+            "median": -0.9345718899484803,
+            "first_quartile": -0.9354015104461041,
+            "third_quartile": -0.9335752996912237,
+            "improved_fraction": 1.0
+          },
+          "hammer_twice": {
+            "median": -0.9997728291338797,
+            "first_quartile": -0.9997773566579217,
+            "third_quartile": -0.9997645171154764,
+            "improved_fraction": 1.0
+          },
+          "shared_scorer": {
+            "median": -0.8774707588280728,
+            "first_quartile": -0.8812080820990764,
+            "third_quartile": -0.868513212930964,
+            "improved_fraction": 1.0
+          },
+          "shared_scorer_hammer": {
+            "median": -0.9990150364147435,
+            "first_quartile": -0.9991022770444666,
+            "third_quartile": -0.9987056289276304,
+            "improved_fraction": 1.0
+          }
+        }
+      },
+      "median_intervals": {
+        "identity": [
+          0.0,
+          0.0
+        ],
+        "oracle": [
+          -0.9998168598794939,
+          -0.9975808597624405
+        ],
+        "hammer": [
+          -0.9365797608841078,
+          -0.9338840970604366
+        ],
+        "hammer_twice": [
+          -0.9977989722528643,
+          -0.9625306485367902
+        ],
+        "shared_scorer": [
+          -0.8320122552127465,
+          -0.7999114155562541
+        ],
+        "shared_scorer_hammer": [
+          -0.996201904372431,
+          -0.9835253471745518
+        ]
+      },
+      "comparisons": {
+        "shared_scorer": {
+          "baseline": "hammer_twice",
+          "median_difference": 0.1632090057058579,
+          "difference_low": 0.14395340950172164,
+          "difference_high": 0.17165288820353075,
+          "first_better_fraction": 0.0,
+          "wilcoxon_p": 1.6295557943119325e-11
+        },
+        "shared_scorer_hammer": {
+          "baseline": "hammer_twice",
+          "median_difference": -0.002729223374836831,
+          "difference_low": -0.021513824105451995,
+          "difference_high": 0.0008327299556249666,
+          "first_better_fraction": 0.5666666666666667,
+          "wilcoxon_p": 0.000195337584703815
+        }
+      }
+    },
+    "24": {
+      "num_circuits": 60,
+      "baselines": {
+        "identity": {
+          "median": 0.0,
+          "first_quartile": 0.0,
+          "third_quartile": 0.0,
+          "improved_fraction": 0.0,
+          "mean_support_probability": 0.4517795138888889
+        },
+        "oracle": {
+          "median": -0.9988159699686896,
+          "first_quartile": -1.0,
+          "third_quartile": -0.997465424228732,
+          "improved_fraction": 1.0,
+          "mean_support_probability": 1.0
+        },
+        "hammer": {
+          "median": -0.9369091742507598,
+          "first_quartile": -0.9593980885485054,
+          "third_quartile": -0.9272434414792884,
+          "improved_fraction": 1.0,
+          "mean_support_probability": 0.9651191295718397
+        },
+        "hammer_twice": {
+          "median": -0.9888219767223272,
+          "first_quartile": -0.9997833778442687,
+          "third_quartile": -0.9433817305706693,
+          "improved_fraction": 1.0,
+          "mean_support_probability": 0.9998728118652236
+        }
+      },
+      "models": {
+        "shared_scorer": {
+          "inference": "expected",
+          "median_mean": -0.7892911385766411,
+          "median_std": 0.0034457550362347812,
+          "seeds": {
+            "0": {
+              "expected": {
+                "median": -0.7857376572335988,
+                "first_quartile": -0.8581998098371802,
+                "third_quartile": -0.6234630456522736,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.8534882319415057
+              },
+              "sample": {
+                "median": -0.7858944342110663,
+                "first_quartile": -0.8581207573529902,
+                "third_quartile": -0.6234582478237588,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.8534794560185186
+              }
+            },
+            "1": {
+              "expected": {
+                "median": -0.7958548896722315,
+                "first_quartile": -0.8610006273204855,
+                "third_quartile": -0.623446871163677,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.8554612721337214
+              },
+              "sample": {
+                "median": -0.7959179143758034,
+                "first_quartile": -0.8606737398087131,
+                "third_quartile": -0.6234709058379696,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.8554517505787036
+              }
+            },
+            "2": {
+              "expected": {
+                "median": -0.7876410848435234,
+                "first_quartile": -0.8119846533959341,
+                "third_quartile": -0.6227576074736376,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.8460612014487937
+              },
+              "sample": {
+                "median": -0.7876218601073859,
+                "first_quartile": -0.8110694347469324,
+                "third_quartile": -0.6228261007374885,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.8460564959490742
+              }
+            },
+            "3": {
+              "expected": {
+                "median": -0.7885465727646842,
+                "first_quartile": -0.855691459183999,
+                "third_quartile": -0.6235042663034771,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.8541178922299985
+              },
+              "sample": {
+                "median": -0.7884154395254889,
+                "first_quartile": -0.855642853364089,
+                "third_quartile": -0.6235044467681033,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.8540943287037036
+              }
+            },
+            "4": {
+              "expected": {
+                "median": -0.7886754883691678,
+                "first_quartile": -0.8569898170045427,
+                "third_quartile": -0.6233962832119082,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.8537208327540646
+              },
+              "sample": {
+                "median": -0.7885706425815873,
+                "first_quartile": -0.8569447772776957,
+                "third_quartile": -0.6234013148350559,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.8537046079282409
+              }
+            }
+          }
+        },
+        "shared_scorer_hammer": {
+          "inference": "sample",
+          "median_mean": -0.9930456966230446,
+          "median_std": 0.0020211348720180684,
+          "seeds": {
+            "0": {
+              "sample": {
+                "median": -0.9944383914686206,
+                "first_quartile": -0.9987588830594774,
+                "third_quartile": -0.9690064654797997,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.9956496929136741
+              }
+            },
+            "1": {
+              "sample": {
+                "median": -0.994842558340562,
+                "first_quartile": -0.9987502124999819,
+                "third_quartile": -0.9682014334813221,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.9952857242740627
+              }
+            },
+            "2": {
+              "sample": {
+                "median": -0.9938094823080964,
+                "first_quartile": -0.997828956208993,
+                "third_quartile": -0.9704276130180882,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.9948630245985672
+              }
+            },
+            "3": {
+              "sample": {
+                "median": -0.9892171624031292,
+                "first_quartile": -0.9985709691357739,
+                "third_quartile": -0.9598158991831448,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.9939761888312098
+              }
+            },
+            "4": {
+              "sample": {
+                "median": -0.992920888594815,
+                "first_quartile": -0.9986224958341176,
+                "third_quartile": -0.9697610267485453,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.994755000326391
+              }
+            }
+          }
+        }
+      },
+      "circuit_types": {
+        "bv": {
+          "identity": {
+            "median": 0.0,
+            "first_quartile": 0.0,
+            "third_quartile": 0.0,
+            "improved_fraction": 0.0
+          },
+          "oracle": {
+            "median": -0.9979153298551866,
+            "first_quartile": -0.9986053550520873,
+            "third_quartile": -0.9968782306684362,
+            "improved_fraction": 1.0
+          },
+          "hammer": {
+            "median": -0.9205108264280696,
+            "first_quartile": -0.9270309075578619,
+            "third_quartile": -0.9156048192991666,
+            "improved_fraction": 1.0
+          },
+          "hammer_twice": {
+            "median": -0.9407611282783178,
+            "first_quartile": -0.9430796535104915,
+            "third_quartile": -0.9335834139939765,
+            "improved_fraction": 1.0
+          },
+          "shared_scorer": {
+            "median": -0.5956853129819831,
+            "first_quartile": -0.6198077903715457,
+            "third_quartile": -0.5437218817737404,
+            "improved_fraction": 1.0
+          },
+          "shared_scorer_hammer": {
+            "median": -0.965307902052299,
+            "first_quartile": -0.9682812197843472,
+            "third_quartile": -0.9600489058058388,
+            "improved_fraction": 1.0
+          }
+        },
+        "ghz": {
+          "identity": {
+            "median": 0.0,
+            "first_quartile": 0.0,
+            "third_quartile": 0.0,
+            "improved_fraction": 0.0
+          },
+          "oracle": {
+            "median": -0.9975895407155684,
+            "first_quartile": -0.9990504089896171,
+            "third_quartile": -0.9963945364963529,
+            "improved_fraction": 1.0
+          },
+          "hammer": {
+            "median": -0.9598187821140902,
+            "first_quartile": -0.9602670839408511,
+            "third_quartile": -0.9594148602125366,
+            "improved_fraction": 1.0
+          },
+          "hammer_twice": {
+            "median": -0.9888219767223272,
+            "first_quartile": -0.9945084922180508,
+            "third_quartile": -0.9786508534423104,
+            "improved_fraction": 1.0
+          },
+          "shared_scorer": {
+            "median": -0.7903632844321221,
+            "first_quartile": -0.8015570081102984,
+            "third_quartile": -0.7801918168415718,
+            "improved_fraction": 1.0
+          },
+          "shared_scorer_hammer": {
+            "median": -0.9935222844583291,
+            "first_quartile": -0.9966514158167763,
+            "third_quartile": -0.9904775752927341,
+            "improved_fraction": 1.0
+          }
+        },
+        "hidden_shift": {
+          "identity": {
+            "median": 0.0,
+            "first_quartile": 0.0,
+            "third_quartile": 0.0,
+            "improved_fraction": 0.0
+          },
+          "oracle": {
+            "median": -1.0,
+            "first_quartile": -1.0,
+            "third_quartile": -1.0,
+            "improved_fraction": 1.0
+          },
+          "hammer": {
+            "median": -0.9364346947686865,
+            "first_quartile": -0.9375132317381167,
+            "third_quartile": -0.9359039610472508,
+            "improved_fraction": 1.0
+          },
+          "hammer_twice": {
+            "median": -0.999788576701502,
+            "first_quartile": -0.9997953886022058,
+            "third_quartile": -0.9997841353728093,
+            "improved_fraction": 1.0
+          },
+          "shared_scorer": {
+            "median": -0.8609774745315345,
+            "first_quartile": -0.8642322395430241,
+            "third_quartile": -0.8540928887076522,
+            "improved_fraction": 1.0
+          },
+          "shared_scorer_hammer": {
+            "median": -0.998773975674823,
+            "first_quartile": -0.9988671210792659,
+            "third_quartile": -0.9984268743854339,
+            "improved_fraction": 1.0
+          }
+        }
+      },
+      "median_intervals": {
+        "identity": [
+          0.0,
+          0.0
+        ],
+        "oracle": [
+          -0.999842900681811,
+          -0.9980530263421707
+        ],
+        "hammer": [
+          -0.9380455842723826,
+          -0.9355763506829606
+        ],
+        "hammer_twice": [
+          -0.998375012330047,
+          -0.9752195704785291
+        ],
+        "shared_scorer": [
+          -0.8058123276067832,
+          -0.7709764755011138
+        ],
+        "shared_scorer_hammer": [
+          -0.9966329626014778,
+          -0.9884786433551195
+        ]
+      },
+      "comparisons": {
+        "shared_scorer": {
+          "baseline": "hammer_twice",
+          "median_difference": 0.19760945549269926,
+          "difference_low": 0.17927159035022322,
+          "difference_high": 0.20986379319340587,
+          "first_better_fraction": 0.0,
+          "wilcoxon_p": 1.6295557943119325e-11
+        },
+        "shared_scorer_hammer": {
+          "baseline": "hammer_twice",
+          "median_difference": -0.004457013500281548,
+          "difference_low": -0.014884817656173666,
+          "difference_high": 0.00097093283260552,
+          "first_better_fraction": 0.55,
+          "wilcoxon_p": 0.0002534813647157247
+        }
+      }
+    },
+    "32": {
+      "num_circuits": 60,
+      "baselines": {
+        "identity": {
+          "median": 0.0,
+          "first_quartile": 0.0,
+          "third_quartile": 0.0,
+          "improved_fraction": 0.0,
+          "mean_support_probability": 0.32376193576388884
+        },
+        "oracle": {
+          "median": -0.9989959427668762,
+          "first_quartile": -1.0,
+          "third_quartile": -0.9980288480426811,
+          "improved_fraction": 1.0,
+          "mean_support_probability": 1.0
+        },
+        "hammer": {
+          "median": -0.928835209612916,
+          "first_quartile": -0.9573350311194218,
+          "third_quartile": -0.9006697214304457,
+          "improved_fraction": 1.0,
+          "mean_support_probability": 0.9467330755631751
+        },
+        "hammer_twice": {
+          "median": -0.9881002811334143,
+          "first_quartile": -0.9996838953572049,
+          "third_quartile": -0.9627911332371256,
+          "improved_fraction": 1.0,
+          "mean_support_probability": 0.9997709714867704
+        }
+      },
+      "models": {
+        "shared_scorer": {
+          "inference": "expected",
+          "median_mean": -0.7442136759085843,
+          "median_std": 0.001883745528869961,
+          "seeds": {
+            "0": {
+              "expected": {
+                "median": -0.7441592724685593,
+                "first_quartile": -0.7819077836606642,
+                "third_quartile": -0.4753095885193623,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.7596975743329083
+              },
+              "sample": {
+                "median": -0.7440021299140026,
+                "first_quartile": -0.7818387912963107,
+                "third_quartile": -0.4753100329290062,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.7596867766203703
+              }
+            },
+            "1": {
+              "expected": {
+                "median": -0.7463895358581766,
+                "first_quartile": -0.7804102346955771,
+                "third_quartile": -0.4753098460342543,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.7599442630343968
+              },
+              "sample": {
+                "median": -0.7463353583449598,
+                "first_quartile": -0.7804212227288809,
+                "third_quartile": -0.4753100329290062,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.7599372468171297
+              }
+            },
+            "2": {
+              "expected": {
+                "median": -0.744026417128191,
+                "first_quartile": -0.764197972294373,
+                "third_quartile": -0.4752880232261657,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.7559467778382477
+              },
+              "sample": {
+                "median": -0.7438720663520115,
+                "first_quartile": -0.7641678155105989,
+                "third_quartile": -0.47530640716578304,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.7559523292824075
+              }
+            },
+            "3": {
+              "expected": {
+                "median": -0.7456023713425896,
+                "first_quartile": -0.7832267213022475,
+                "third_quartile": -0.4753100527378441,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.7603286870320639
+              },
+              "sample": {
+                "median": -0.7455042010048051,
+                "first_quartile": -0.7832383236764101,
+                "third_quartile": -0.4753100329290062,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.7603314887152778
+              }
+            },
+            "4": {
+              "expected": {
+                "median": -0.7408907827454055,
+                "first_quartile": -0.778558688888603,
+                "third_quartile": -0.4753091696620304,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.7587774100127044
+              },
+              "sample": {
+                "median": -0.740970021321288,
+                "first_quartile": -0.7786768928523061,
+                "third_quartile": -0.4753100329290062,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.7587809244791667
+              }
+            }
+          }
+        },
+        "shared_scorer_hammer": {
+          "inference": "sample",
+          "median_mean": -0.9926762705541681,
+          "median_std": 0.0016472407977137014,
+          "seeds": {
+            "0": {
+              "sample": {
+                "median": -0.9937263538117723,
+                "first_quartile": -0.9977374523991568,
+                "third_quartile": -0.9550909174336488,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.9863333832853718
+              }
+            },
+            "1": {
+              "sample": {
+                "median": -0.9932469630261165,
+                "first_quartile": -0.9977052295637622,
+                "third_quartile": -0.9564379446876456,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.9865446381190062
+              }
+            },
+            "2": {
+              "sample": {
+                "median": -0.9938485061875006,
+                "first_quartile": -0.997460080222756,
+                "third_quartile": -0.9562294181659159,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.986569557142723
+              }
+            },
+            "3": {
+              "sample": {
+                "median": -0.9931323379301461,
+                "first_quartile": -0.9976530983589755,
+                "third_quartile": -0.9496241550506033,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.9843018494284117
+              }
+            },
+            "4": {
+              "sample": {
+                "median": -0.9894271918153043,
+                "first_quartile": -0.9978574825201965,
+                "third_quartile": -0.956051431098958,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.986468495195017
+              }
+            }
+          }
+        }
+      },
+      "circuit_types": {
+        "bv": {
+          "identity": {
+            "median": 0.0,
+            "first_quartile": 0.0,
+            "third_quartile": 0.0,
+            "improved_fraction": 0.0
+          },
+          "oracle": {
+            "median": -0.9983676015226608,
+            "first_quartile": -0.9988958220243225,
+            "third_quartile": -0.9973359386067703,
+            "improved_fraction": 1.0
+          },
+          "hammer": {
+            "median": -0.8864534587148527,
+            "first_quartile": -0.8992184360785864,
+            "third_quartile": -0.8799040440720843,
+            "improved_fraction": 1.0
+          },
+          "hammer_twice": {
+            "median": -0.9592311091809521,
+            "first_quartile": -0.9627281857389186,
+            "third_quartile": -0.9467481804055472,
+            "improved_fraction": 1.0
+          },
+          "shared_scorer": {
+            "median": -0.4573225852917716,
+            "first_quartile": -0.47399761723723427,
+            "third_quartile": -0.44067428227672856,
+            "improved_fraction": 1.0
+          },
+          "shared_scorer_hammer": {
+            "median": -0.9499084045486333,
+            "first_quartile": -0.9549290144371689,
+            "third_quartile": -0.9475812179278649,
+            "improved_fraction": 1.0
+          }
+        },
+        "ghz": {
+          "identity": {
+            "median": 0.0,
+            "first_quartile": 0.0,
+            "third_quartile": 0.0,
+            "improved_fraction": 0.0
+          },
+          "oracle": {
+            "median": -0.9981573189166411,
+            "first_quartile": -0.9992687560825775,
+            "third_quartile": -0.9971684361279304,
+            "improved_fraction": 1.0
+          },
+          "hammer": {
+            "median": -0.9577652588809769,
+            "first_quartile": -0.958173783839074,
+            "third_quartile": -0.9573711296286518,
+            "improved_fraction": 1.0
+          },
+          "hammer_twice": {
+            "median": -0.9881002811334143,
+            "first_quartile": -0.9949714634895767,
+            "third_quartile": -0.9784087204224023,
+            "improved_fraction": 1.0
+          },
+          "shared_scorer": {
+            "median": -0.7445844783144262,
+            "first_quartile": -0.7527939384809179,
+            "third_quartile": -0.7411688907903928,
+            "improved_fraction": 1.0
+          },
+          "shared_scorer_hammer": {
+            "median": -0.9926304099168738,
+            "first_quartile": -0.996132224651402,
+            "third_quartile": -0.9902358418197464,
+            "improved_fraction": 1.0
+          }
+        },
+        "hidden_shift": {
+          "identity": {
+            "median": 0.0,
+            "first_quartile": 0.0,
+            "third_quartile": 0.0,
+            "improved_fraction": 0.0
+          },
+          "oracle": {
+            "median": -1.0,
+            "first_quartile": -1.0,
+            "third_quartile": -1.0,
+            "improved_fraction": 1.0
+          },
+          "hammer": {
+            "median": -0.928835209612916,
+            "first_quartile": -0.931146396212929,
+            "third_quartile": -0.9264129944440249,
+            "improved_fraction": 1.0
+          },
+          "hammer_twice": {
+            "median": -0.9997864303228151,
+            "first_quartile": -0.9998034363905052,
+            "third_quartile": -0.999686267215908,
+            "improved_fraction": 1.0
+          },
+          "shared_scorer": {
+            "median": -0.7829473973416766,
+            "first_quartile": -0.785841408458578,
+            "third_quartile": -0.7778558819086892,
+            "improved_fraction": 1.0
+          },
+          "shared_scorer_hammer": {
+            "median": -0.9978603646514057,
+            "first_quartile": -0.9980183563609318,
+            "third_quartile": -0.9975643201456392,
+            "improved_fraction": 1.0
+          }
+        }
+      },
+      "median_intervals": {
+        "identity": [
+          0.0,
+          0.0
+        ],
+        "oracle": [
+          -0.9998687922325002,
+          -0.9984309723559492
+        ],
+        "hammer": [
+          -0.9313928051379297,
+          -0.9253955954490849
+        ],
+        "hammer_twice": [
+          -0.9977125013183685,
+          -0.9693864359904941
+        ],
+        "shared_scorer": [
+          -0.7554311120900675,
+          -0.7398910225750607
+        ],
+        "shared_scorer_hammer": [
+          -0.9966693053911412,
+          -0.9888777382894288
+        ]
+      },
+      "comparisons": {
+        "shared_scorer": {
+          "baseline": "hammer_twice",
+          "median_difference": 0.2409285103750235,
+          "difference_low": 0.22461733965228792,
+          "difference_high": 0.2550278575295397,
+          "first_better_fraction": 0.0,
+          "wilcoxon_p": 1.6295557943119325e-11
+        },
+        "shared_scorer_hammer": {
+          "baseline": "hammer_twice",
+          "median_difference": 0.0018791042881740605,
+          "difference_low": 0.0016946186509050332,
+          "difference_high": 0.002134002195274598,
+          "first_better_fraction": 0.3333333333333333,
+          "wilcoxon_p": 0.40965577922512614
+        }
+      }
+    },
+    "40": {
+      "num_circuits": 60,
+      "baselines": {
+        "identity": {
+          "median": 0.0,
+          "first_quartile": 0.0,
+          "third_quartile": 0.0,
+          "improved_fraction": 0.0,
+          "mean_support_probability": 0.21533166956018515
+        },
+        "oracle": {
+          "median": -0.9990997571839756,
+          "first_quartile": -1.0,
+          "third_quartile": -0.9981728550364951,
+          "improved_fraction": 1.0,
+          "mean_support_probability": 1.0
+        },
+        "hammer": {
+          "median": -0.8910208999558908,
+          "first_quartile": -0.9528628104046502,
+          "third_quartile": -0.8599343521649463,
+          "improved_fraction": 1.0,
+          "mean_support_probability": 0.9140433937951465
+        },
+        "hammer_twice": {
+          "median": -0.9827986244612833,
+          "first_quartile": -0.9993661285851936,
+          "third_quartile": -0.9567846101656932,
+          "improved_fraction": 1.0,
+          "mean_support_probability": 0.9995544093118334
+        }
+      },
+      "models": {
+        "shared_scorer": {
+          "inference": "expected",
+          "median_mean": -0.6374796739450418,
+          "median_std": 0.0007394438622079933,
+          "seeds": {
+            "0": {
+              "expected": {
+                "median": -0.6378353084682808,
+                "first_quartile": -0.6679363747556875,
+                "third_quartile": -0.372426589725505,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.6340304750198483
+              },
+              "sample": {
+                "median": -0.6378417990475119,
+                "first_quartile": -0.6679092875522102,
+                "third_quartile": -0.3724432822189731,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.6340346498842594
+              }
+            },
+            "1": {
+              "expected": {
+                "median": -0.6378406087032189,
+                "first_quartile": -0.6681636882814742,
+                "third_quartile": -0.3724427307467015,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.6341609140411945
+              },
+              "sample": {
+                "median": -0.6378288095185239,
+                "first_quartile": -0.6681640271951652,
+                "third_quartile": -0.3724432822189731,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.6341599754050925
+              }
+            },
+            "2": {
+              "expected": {
+                "median": -0.636001556987137,
+                "first_quartile": -0.6674397119757125,
+                "third_quartile": -0.3722127008768963,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.6331108129953027
+              },
+              "sample": {
+                "median": -0.6360301383275485,
+                "first_quartile": -0.6673370446769894,
+                "third_quartile": -0.372233063293438,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.6331032986111113
+              }
+            },
+            "3": {
+              "expected": {
+                "median": -0.6378945735798138,
+                "first_quartile": -0.6682201337984672,
+                "third_quartile": -0.37244241023571456,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.6341888112153995
+              },
+              "sample": {
+                "median": -0.6378945735798138,
+                "first_quartile": -0.6682065029743308,
+                "third_quartile": -0.37244328221897305,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.6341896339699074
+              }
+            },
+            "4": {
+              "expected": {
+                "median": -0.6378263219867583,
+                "first_quartile": -0.6665344979578105,
+                "third_quartile": -0.3724411853007369,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.6338376619745602
+              },
+              "sample": {
+                "median": -0.6378155284122681,
+                "first_quartile": -0.6664870007983826,
+                "third_quartile": -0.37244328221897305,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.6338335503472223
+              }
+            }
+          }
+        },
+        "shared_scorer_hammer": {
+          "inference": "sample",
+          "median_mean": -0.9918536327113692,
+          "median_std": 0.00024449327765641135,
+          "seeds": {
+            "0": {
+              "sample": {
+                "median": -0.9922639883117594,
+                "first_quartile": -0.9930668375754772,
+                "third_quartile": -0.9506675779523508,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.9799404958385118
+              }
+            },
+            "1": {
+              "sample": {
+                "median": -0.9917957311912693,
+                "first_quartile": -0.9927139319968425,
+                "third_quartile": -0.9502795481428139,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.9786531609927339
+              }
+            },
+            "2": {
+              "sample": {
+                "median": -0.9916306402674764,
+                "first_quartile": -0.9929973829881987,
+                "third_quartile": -0.9511696187324522,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.9791804360390848
+              }
+            },
+            "3": {
+              "sample": {
+                "median": -0.9916031134091198,
+                "first_quartile": -0.9930273565371313,
+                "third_quartile": -0.9459112404584039,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.9776807012309678
+              }
+            },
+            "4": {
+              "sample": {
+                "median": -0.9919746903772212,
+                "first_quartile": -0.9930929371030629,
+                "third_quartile": -0.9504608764618225,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.9788802507557535
+              }
+            }
+          }
+        }
+      },
+      "circuit_types": {
+        "bv": {
+          "identity": {
+            "median": 0.0,
+            "first_quartile": 0.0,
+            "third_quartile": 0.0,
+            "improved_fraction": 0.0
+          },
+          "oracle": {
+            "median": -0.9985329494923609,
+            "first_quartile": -0.9990225244599481,
+            "third_quartile": -0.9976210702857007,
+            "improved_fraction": 1.0
+          },
+          "hammer": {
+            "median": -0.8435457823547188,
+            "first_quartile": -0.8588964456394812,
+            "third_quartile": -0.8313497079862477,
+            "improved_fraction": 1.0
+          },
+          "hammer_twice": {
+            "median": -0.95034669744964,
+            "first_quartile": -0.958320031471652,
+            "third_quartile": -0.9440286409053671,
+            "improved_fraction": 1.0
+          },
+          "shared_scorer": {
+            "median": -0.3279791537642295,
+            "first_quartile": -0.3723654099453103,
+            "third_quartile": -0.30547292645091983,
+            "improved_fraction": 1.0
+          },
+          "shared_scorer_hammer": {
+            "median": -0.9403740761311521,
+            "first_quartile": -0.9496276541345885,
+            "third_quartile": -0.9231795425269258,
+            "improved_fraction": 1.0
+          }
+        },
+        "ghz": {
+          "identity": {
+            "median": 0.0,
+            "first_quartile": 0.0,
+            "third_quartile": 0.0,
+            "improved_fraction": 0.0
+          },
+          "oracle": {
+            "median": -0.9984273166957347,
+            "first_quartile": -0.9993712288760591,
+            "third_quartile": -0.9976314628805747,
+            "improved_fraction": 1.0
+          },
+          "hammer": {
+            "median": -0.9532542947796283,
+            "first_quartile": -0.9535694066755762,
+            "third_quartile": -0.9528649714787376,
+            "improved_fraction": 1.0
+          },
+          "hammer_twice": {
+            "median": -0.9827986244612833,
+            "first_quartile": -0.9952520182429763,
+            "third_quartile": -0.9767168037962501,
+            "improved_fraction": 1.0
+          },
+          "shared_scorer": {
+            "median": -0.6723498463539452,
+            "first_quartile": -0.6804347723398663,
+            "third_quartile": -0.6677098352233332,
+            "improved_fraction": 1.0
+          },
+          "shared_scorer_hammer": {
+            "median": -0.9934609246035868,
+            "first_quartile": -0.9948018105083317,
+            "third_quartile": -0.9909763310409732,
+            "improved_fraction": 1.0
+          }
+        },
+        "hidden_shift": {
+          "identity": {
+            "median": 0.0,
+            "first_quartile": 0.0,
+            "third_quartile": 0.0,
+            "improved_fraction": 0.0
+          },
+          "oracle": {
+            "median": -1.0,
+            "first_quartile": -1.0,
+            "third_quartile": -1.0,
+            "improved_fraction": 1.0
+          },
+          "hammer": {
+            "median": -0.8910208999558908,
+            "first_quartile": -0.8934466953369957,
+            "third_quartile": -0.8878995813058332,
+            "improved_fraction": 1.0
+          },
+          "hammer_twice": {
+            "median": -0.9994311678830452,
+            "first_quartile": -0.9994881735043994,
+            "third_quartile": -0.9993773738750851,
+            "improved_fraction": 1.0
+          },
+          "shared_scorer": {
+            "median": -0.6372306581749673,
+            "first_quartile": -0.6412627724207056,
+            "third_quartile": -0.6331668540698896,
+            "improved_fraction": 1.0
+          },
+          "shared_scorer_hammer": {
+            "median": -0.9927095757560567,
+            "first_quartile": -0.9929793376917811,
+            "third_quartile": -0.9923266513083635,
+            "improved_fraction": 1.0
+          }
+        }
+      },
+      "median_intervals": {
+        "identity": [
+          0.0,
+          0.0
+        ],
+        "oracle": [
+          -0.9998788715675231,
+          -0.998663678933802
+        ],
+        "hammer": [
+          -0.894197244889628,
+          -0.8866837843878685
+        ],
+        "hammer_twice": [
+          -0.9976585320064284,
+          -0.9727717235815825
+        ],
+        "shared_scorer": [
+          -0.6429297060188844,
+          -0.6315605714054033
+        ],
+        "shared_scorer_hammer": [
+          -0.9926141701561453,
+          -0.9884023620807402
+        ]
+      },
+      "comparisons": {
+        "shared_scorer": {
+          "baseline": "hammer_twice",
+          "median_difference": 0.36197180941757523,
+          "difference_low": 0.35646248437222516,
+          "difference_high": 0.3678074222861353,
+          "first_better_fraction": 0.0,
+          "wilcoxon_p": 1.6295557943119325e-11
+        },
+        "shared_scorer_hammer": {
+          "baseline": "hammer_twice",
+          "median_difference": 0.006218208321296492,
+          "difference_low": 0.002832073610966712,
+          "difference_high": 0.00659461373248571,
+          "first_better_fraction": 0.31666666666666665,
+          "wilcoxon_p": 0.23303402539719836
+        }
+      }
+    },
+    "48": {
+      "num_circuits": 60,
+      "baselines": {
+        "identity": {
+          "median": 0.0,
+          "first_quartile": 0.0,
+          "third_quartile": 0.0,
+          "improved_fraction": 0.0,
+          "mean_support_probability": 0.17697790075231484
+        },
+        "oracle": {
+          "median": -0.9991624330569946,
+          "first_quartile": -1.0,
+          "third_quartile": -0.998298378184584,
+          "improved_fraction": 1.0,
+          "mean_support_probability": 1.0
+        },
+        "hammer": {
+          "median": -0.8905743860532533,
+          "first_quartile": -0.9505376187873087,
+          "third_quartile": -0.823495596640733,
+          "improved_fraction": 1.0,
+          "mean_support_probability": 0.8984118898554365
+        },
+        "hammer_twice": {
+          "median": -0.9882845064952634,
+          "first_quartile": -0.9994278224525567,
+          "third_quartile": -0.9555117504256581,
+          "improved_fraction": 1.0,
+          "mean_support_probability": 0.9994911982347247
+        }
+      },
+      "models": {
+        "shared_scorer": {
+          "inference": "expected",
+          "median_mean": -0.5972230094076657,
+          "median_std": 0.0006151382460423771,
+          "seeds": {
+            "0": {
+              "expected": {
+                "median": -0.5974914302196637,
+                "first_quartile": -0.63266500710692,
+                "third_quartile": -0.2849423904624657,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.5756988899362344
+              },
+              "sample": {
+                "median": -0.5974898248308113,
+                "first_quartile": -0.6326615516637147,
+                "third_quartile": -0.2849230279491883,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.5756948061342592
+              }
+            },
+            "1": {
+              "expected": {
+                "median": -0.5975444278465272,
+                "first_quartile": -0.6327381371838887,
+                "third_quartile": -0.28496970263100707,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.5757316852406791
+              },
+              "sample": {
+                "median": -0.5975599752703732,
+                "first_quartile": -0.6327361716519666,
+                "third_quartile": -0.2849698342089904,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.5757313368055557
+              }
+            },
+            "2": {
+              "expected": {
+                "median": -0.5959937528229777,
+                "first_quartile": -0.6325311095192643,
+                "third_quartile": -0.2849685996580458,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.5753668138974118
+              },
+              "sample": {
+                "median": -0.5959581687911905,
+                "first_quartile": -0.6325161497569605,
+                "third_quartile": -0.28496983420899036,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.5753801359953703
+              }
+            },
+            "3": {
+              "expected": {
+                "median": -0.5975663480255701,
+                "first_quartile": -0.6327468655184583,
+                "third_quartile": -0.28496968372189013,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.5757385375005781
+              },
+              "sample": {
+                "median": -0.5975663480255701,
+                "first_quartile": -0.6327479468862938,
+                "third_quartile": -0.28496983420899036,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.5757383897569445
+              }
+            },
+            "4": {
+              "expected": {
+                "median": -0.5975190881235901,
+                "first_quartile": -0.632283168170924,
+                "third_quartile": -0.2849698285457401,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.5756072790459935
+              },
+              "sample": {
+                "median": -0.5975153534508955,
+                "first_quartile": -0.6323825883408031,
+                "third_quartile": -0.28496983420899036,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.5756078197337963
+              }
+            }
+          }
+        },
+        "shared_scorer_hammer": {
+          "inference": "sample",
+          "median_mean": -0.9912800033789555,
+          "median_std": 0.00018188123256994714,
+          "seeds": {
+            "0": {
+              "sample": {
+                "median": -0.9914117310621842,
+                "first_quartile": -0.9919259819823479,
+                "third_quartile": -0.9367113357040515,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.9736380642628467
+              }
+            },
+            "1": {
+              "sample": {
+                "median": -0.9909208323942971,
+                "first_quartile": -0.9914775360111944,
+                "third_quartile": -0.9306511016590177,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.9703152997975425
+              }
+            },
+            "2": {
+              "sample": {
+                "median": -0.9913904540884225,
+                "first_quartile": -0.9919265135463307,
+                "third_quartile": -0.933698689022908,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.9719860732086972
+              }
+            },
+            "3": {
+              "sample": {
+                "median": -0.9913369276463617,
+                "first_quartile": -0.9919468211955563,
+                "third_quartile": -0.9197164011411946,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.969847342525018
+              }
+            },
+            "4": {
+              "sample": {
+                "median": -0.9913400717035119,
+                "first_quartile": -0.9919237708432795,
+                "third_quartile": -0.9322693408777982,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.9712352987976105
+              }
+            }
+          }
+        }
+      },
+      "circuit_types": {
+        "bv": {
+          "identity": {
+            "median": 0.0,
+            "first_quartile": 0.0,
+            "third_quartile": 0.0,
+            "improved_fraction": 0.0
+          },
+          "oracle": {
+            "median": -0.9985948461189198,
+            "first_quartile": -0.9990251036883694,
+            "third_quartile": -0.9977495796735629,
+            "improved_fraction": 1.0
+          },
+          "hammer": {
+            "median": -0.8052325775898228,
+            "first_quartile": -0.8233554168178999,
+            "third_quartile": -0.7957491964400552,
+            "improved_fraction": 1.0
+          },
+          "hammer_twice": {
+            "median": -0.9413708254791873,
+            "first_quartile": -0.9551116865815613,
+            "third_quartile": -0.9372732763108403,
+            "improved_fraction": 1.0
+          },
+          "shared_scorer": {
+            "median": -0.2569449081530555,
+            "first_quartile": -0.28314694003594615,
+            "third_quartile": -0.2445731055733719,
+            "improved_fraction": 1.0
+          },
+          "shared_scorer_hammer": {
+            "median": -0.9196575042822732,
+            "first_quartile": -0.9321095547358523,
+            "third_quartile": -0.9026539553559044,
+            "improved_fraction": 1.0
+          }
+        },
+        "ghz": {
+          "identity": {
+            "median": 0.0,
+            "first_quartile": 0.0,
+            "third_quartile": 0.0,
+            "improved_fraction": 0.0
+          },
+          "oracle": {
+            "median": -0.9985476891031195,
+            "first_quartile": -0.9994224713933575,
+            "third_quartile": -0.997808691321118,
+            "improved_fraction": 1.0
+          },
+          "hammer": {
+            "median": -0.9507272358469715,
+            "first_quartile": -0.9512712263821557,
+            "third_quartile": -0.9505678231507525,
+            "improved_fraction": 1.0
+          },
+          "hammer_twice": {
+            "median": -0.9882845064952634,
+            "first_quartile": -0.9936752341519541,
+            "third_quartile": -0.980061134350693,
+            "improved_fraction": 1.0
+          },
+          "shared_scorer": {
+            "median": -0.6418129895052045,
+            "first_quartile": -0.6511833482813496,
+            "third_quartile": -0.6327971020061925,
+            "improved_fraction": 1.0
+          },
+          "shared_scorer_hammer": {
+            "median": -0.99347654885352,
+            "first_quartile": -0.994404557813164,
+            "third_quartile": -0.9904312010400594,
+            "improved_fraction": 1.0
+          }
+        },
+        "hidden_shift": {
+          "identity": {
+            "median": 0.0,
+            "first_quartile": 0.0,
+            "third_quartile": 0.0,
+            "improved_fraction": 0.0
+          },
+          "oracle": {
+            "median": -1.0,
+            "first_quartile": -1.0,
+            "third_quartile": -1.0,
+            "improved_fraction": 1.0
+          },
+          "hammer": {
+            "median": -0.8905743860532533,
+            "first_quartile": -0.8921539074348375,
+            "third_quartile": -0.8893126658259406,
+            "improved_fraction": 1.0
+          },
+          "hammer_twice": {
+            "median": -0.9994662964611771,
+            "first_quartile": -0.9995008744673146,
+            "third_quartile": -0.9994298908976997,
+            "improved_fraction": 1.0
+          },
+          "shared_scorer": {
+            "median": -0.5968561465633182,
+            "first_quartile": -0.5994197127370597,
+            "third_quartile": -0.5938597196252198,
+            "improved_fraction": 1.0
+          },
+          "shared_scorer_hammer": {
+            "median": -0.9914990176588176,
+            "first_quartile": -0.9918098709811654,
+            "third_quartile": -0.9913756092653196,
+            "improved_fraction": 1.0
+          }
+        }
+      },
+      "median_intervals": {
+        "identity": [
+          0.0,
+          0.0
+        ],
+        "oracle": [
+          -0.9998771694938156,
+          -0.9987246736148772
+        ],
+        "hammer": [
+          -0.893425239931534,
+          -0.8885748319983349
+        ],
+        "hammer_twice": [
+          -0.9987689517241751,
+          -0.9729827569802769
+        ],
+        "shared_scorer": [
+          -0.6003209584447099,
+          -0.5918804806550457
+        ],
+        "shared_scorer_hammer": [
+          -0.9915685738782555,
+          -0.9897577575308393
+        ]
+      },
+      "comparisons": {
+        "shared_scorer": {
+          "baseline": "hammer_twice",
+          "median_difference": 0.40239450838547125,
+          "difference_low": 0.39746827106889193,
+          "difference_high": 0.40752701469669794,
+          "first_better_fraction": 0.0,
+          "wilcoxon_p": 1.6295557943119325e-11
+        },
+        "shared_scorer_hammer": {
+          "baseline": "hammer_twice",
+          "median_difference": 0.007860115914312515,
+          "difference_low": 0.007617071802991537,
+          "difference_high": 0.008089161883828022,
+          "first_better_fraction": 0.25,
+          "wilcoxon_p": 5.479833412881586e-05
+        }
+      }
+    },
+    "56": {
+      "num_circuits": 60,
+      "baselines": {
+        "identity": {
+          "median": 0.0,
+          "first_quartile": 0.0,
+          "third_quartile": 0.0,
+          "improved_fraction": 0.0,
+          "mean_support_probability": 0.1240823929398148
+        },
+        "oracle": {
+          "median": -0.9992099163999324,
+          "first_quartile": -1.0,
+          "third_quartile": -0.9983278988979005,
+          "improved_fraction": 1.0,
+          "mean_support_probability": 1.0
+        },
+        "hammer": {
+          "median": -0.8567609688370652,
+          "first_quartile": -0.9405495330935909,
+          "third_quartile": -0.7836265969818847,
+          "improved_fraction": 1.0,
+          "mean_support_probability": 0.864345791172186
+        },
+        "hammer_twice": {
+          "median": -0.9853429093464916,
+          "first_quartile": -0.9992037455593904,
+          "third_quartile": -0.9533495901955278,
+          "improved_fraction": 1.0,
+          "mean_support_probability": 0.99921238012149
+        }
+      },
+      "models": {
+        "shared_scorer": {
+          "inference": "expected",
+          "median_mean": -0.4551054092617819,
+          "median_std": 2.7451607222075574e-06,
+          "seeds": {
+            "0": {
+              "expected": {
+                "median": -0.45510669631314216,
+                "first_quartile": -0.5834615473889853,
+                "third_quartile": -0.24707843721442763,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.48376325732808734
+              },
+              "sample": {
+                "median": -0.45510683507977956,
+                "first_quartile": -0.5834624783917027,
+                "third_quartile": -0.24711634930263268,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.48376030815972215
+              }
+            },
+            "1": {
+              "expected": {
+                "median": -0.45510683507977956,
+                "first_quartile": -0.5834654801464206,
+                "third_quartile": -0.24731617309446113,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.4838028988146203
+              },
+              "sample": {
+                "median": -0.45510683507977956,
+                "first_quartile": -0.5834553897358289,
+                "third_quartile": -0.24731630411755556,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.48380226417824074
+              }
+            },
+            "2": {
+              "expected": {
+                "median": -0.4550999199213708,
+                "first_quartile": -0.5834312868758662,
+                "third_quartile": -0.2473114539565029,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.4837889142280202
+              },
+              "sample": {
+                "median": -0.4550949938236387,
+                "first_quartile": -0.5834411900194115,
+                "third_quartile": -0.24731630411755556,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.48378960503472224
+              }
+            },
+            "3": {
+              "expected": {
+                "median": -0.45510683507977956,
+                "first_quartile": -0.5834660330539251,
+                "third_quartile": -0.24731464521038293,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.4838028062259158
+              },
+              "sample": {
+                "median": -0.45510683507977956,
+                "first_quartile": -0.5834660339219745,
+                "third_quartile": -0.24731630411755556,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.48380262586805556
+              }
+            },
+            "4": {
+              "expected": {
+                "median": -0.4551067599148372,
+                "first_quartile": -0.583392865007836,
+                "third_quartile": -0.2473162995500671,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.48378400561672547
+              },
+              "sample": {
+                "median": -0.45510683507977956,
+                "first_quartile": -0.5833986132748296,
+                "third_quartile": -0.24731630411755556,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.48378417968750004
+              }
+            }
+          }
+        },
+        "shared_scorer_hammer": {
+          "inference": "sample",
+          "median_mean": -0.9853340073424068,
+          "median_std": 0.0004519721080562234,
+          "seeds": {
+            "0": {
+              "sample": {
+                "median": -0.9854222428729722,
+                "first_quartile": -0.9924535120786528,
+                "third_quartile": -0.9295057017420352,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.9677158454623919
+              }
+            },
+            "1": {
+              "sample": {
+                "median": -0.9845974704961933,
+                "first_quartile": -0.9919153244156294,
+                "third_quartile": -0.9187809783943393,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.9627704850917909
+              }
+            },
+            "2": {
+              "sample": {
+                "median": -0.9857267469234983,
+                "first_quartile": -0.9921703611595369,
+                "third_quartile": -0.9239263223309366,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.9649704407457533
+              }
+            },
+            "3": {
+              "sample": {
+                "median": -0.9858387640835676,
+                "first_quartile": -0.9912895206598573,
+                "third_quartile": -0.8848259620717936,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.9630688840655204
+              }
+            },
+            "4": {
+              "sample": {
+                "median": -0.9850848123358027,
+                "first_quartile": -0.9916409480962688,
+                "third_quartile": -0.9198068852531865,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.963480764678192
+              }
+            }
+          }
+        }
+      },
+      "circuit_types": {
+        "bv": {
+          "identity": {
+            "median": 0.0,
+            "first_quartile": 0.0,
+            "third_quartile": 0.0,
+            "improved_fraction": 0.0
+          },
+          "oracle": {
+            "median": -0.9986310448707598,
+            "first_quartile": -0.9990368942127335,
+            "third_quartile": -0.9977994428276664,
+            "improved_fraction": 1.0
+          },
+          "hammer": {
+            "median": -0.756928368360295,
+            "first_quartile": -0.7764405479263327,
+            "third_quartile": -0.7376058808826513,
+            "improved_fraction": 1.0
+          },
+          "hammer_twice": {
+            "median": -0.9414386695758249,
+            "first_quartile": -0.9525442741767411,
+            "third_quartile": -0.9277526189670768,
+            "improved_fraction": 1.0
+          },
+          "shared_scorer": {
+            "median": -0.22114919197467303,
+            "first_quartile": -0.24613685739456892,
+            "third_quartile": -0.2043412630849225,
+            "improved_fraction": 1.0
+          },
+          "shared_scorer_hammer": {
+            "median": -0.9010392198470574,
+            "first_quartile": -0.9218400833381594,
+            "third_quartile": -0.8861057321532839,
+            "improved_fraction": 1.0
+          }
+        },
+        "ghz": {
+          "identity": {
+            "median": 0.0,
+            "first_quartile": 0.0,
+            "third_quartile": 0.0,
+            "improved_fraction": 0.0
+          },
+          "oracle": {
+            "median": -0.9986816092040729,
+            "first_quartile": -0.9994758249671383,
+            "third_quartile": -0.9980170495129235,
+            "improved_fraction": 1.0
+          },
+          "hammer": {
+            "median": -0.9416761349231033,
+            "first_quartile": -0.9423528193979905,
+            "third_quartile": -0.9407296682010816,
+            "improved_fraction": 1.0
+          },
+          "hammer_twice": {
+            "median": -0.9853429093464916,
+            "first_quartile": -0.9895472870106434,
+            "third_quartile": -0.9807994559953896,
+            "improved_fraction": 1.0
+          },
+          "shared_scorer": {
+            "median": -0.5882204249569566,
+            "first_quartile": -0.5927933139828034,
+            "third_quartile": -0.5836414161633162,
+            "improved_fraction": 1.0
+          },
+          "shared_scorer_hammer": {
+            "median": -0.9933850823265774,
+            "first_quartile": -0.994357894065487,
+            "third_quartile": -0.9920928165509092,
+            "improved_fraction": 1.0
+          }
+        },
+        "hidden_shift": {
+          "identity": {
+            "median": 0.0,
+            "first_quartile": 0.0,
+            "third_quartile": 0.0,
+            "improved_fraction": 0.0
+          },
+          "oracle": {
+            "median": -1.0,
+            "first_quartile": -1.0,
+            "third_quartile": -1.0,
+            "improved_fraction": 1.0
+          },
+          "hammer": {
+            "median": -0.8567609688370652,
+            "first_quartile": -0.8595872845009462,
+            "third_quartile": -0.8532428029106093,
+            "improved_fraction": 1.0
+          },
+          "hammer_twice": {
+            "median": -0.9992743367496861,
+            "first_quartile": -0.9993037551608633,
+            "third_quartile": -0.9992168042263944,
+            "improved_fraction": 1.0
+          },
+          "shared_scorer": {
+            "median": -0.4551039789576598,
+            "first_quartile": -0.45623299205709256,
+            "third_quartile": -0.45365570960011137,
+            "improved_fraction": 1.0
+          },
+          "shared_scorer_hammer": {
+            "median": -0.9853196318198318,
+            "first_quartile": -0.9858611465273963,
+            "third_quartile": -0.984778858127401,
+            "improved_fraction": 1.0
+          }
+        }
+      },
+      "median_intervals": {
+        "identity": [
+          0.0,
+          0.0
+        ],
+        "oracle": [
+          -0.9998863390959412,
+          -0.9987910337372703
+        ],
+        "hammer": [
+          -0.8606199713926191,
+          -0.8496400064147094
+        ],
+        "hammer_twice": [
+          -0.9950087789445352,
+          -0.9749876773937126
+        ],
+        "shared_scorer": [
+          -0.4579745985838892,
+          -0.4491600195872517
+        ],
+        "shared_scorer_hammer": [
+          -0.9860198413010958,
+          -0.9844536400861476
+        ]
+      },
+      "comparisons": {
+        "shared_scorer": {
+          "baseline": "hammer_twice",
+          "median_difference": 0.5441742840911268,
+          "difference_low": 0.5399911247324691,
+          "difference_high": 0.5500371966386367,
+          "first_better_fraction": 0.0,
+          "wilcoxon_p": 1.6295557943119325e-11
+        },
+        "shared_scorer_hammer": {
+          "baseline": "hammer_twice",
+          "median_difference": 0.013758518190005287,
+          "difference_low": 0.013152250142191013,
+          "difference_high": 0.014560770375527499,
+          "first_better_fraction": 0.3,
+          "wilcoxon_p": 9.03582485336512e-06
+        }
+      }
+    },
+    "63": {
+      "num_circuits": 60,
+      "baselines": {
+        "identity": {
+          "median": 0.0,
+          "first_quartile": 0.0,
+          "third_quartile": 0.0,
+          "improved_fraction": 0.0,
+          "mean_support_probability": 0.09070258246527778
+        },
+        "oracle": {
+          "median": -0.9986003622461599,
+          "first_quartile": -0.9991574605854259,
+          "third_quartile": -0.9980602668000413,
+          "improved_fraction": 1.0,
+          "mean_support_probability": 1.0
+        },
+        "hammer": {
+          "median": -0.8316828004256409,
+          "first_quartile": -0.9288606406997827,
+          "third_quartile": -0.6500117568692577,
+          "improved_fraction": 1.0,
+          "mean_support_probability": 0.8035140945643343
+        },
+        "hammer_twice": {
+          "median": -0.955177925560116,
+          "first_quartile": -0.9808363616770808,
+          "third_quartile": -0.9388893854584064,
+          "improved_fraction": 1.0,
+          "mean_support_probability": 0.9983274016781973
+        }
+      },
+      "models": {
+        "shared_scorer": {
+          "inference": "expected",
+          "median_mean": -0.40581200794067296,
+          "median_std": 2.124251998718859e-06,
+          "seeds": {
+            "0": {
+              "expected": {
+                "median": -0.40581229111695405,
+                "first_quartile": -0.5305602162142449,
+                "third_quartile": -0.15988533132653263,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.4104644289005518
+              },
+              "sample": {
+                "median": -0.4058134097064394,
+                "first_quartile": -0.5305603218345344,
+                "third_quartile": -0.15993267693308166,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.4104636863425926
+              }
+            },
+            "1": {
+              "expected": {
+                "median": -0.4058131367485147,
+                "first_quartile": -0.5305603088862534,
+                "third_quartile": -0.16004152202780067,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.4108018066872335
+              },
+              "sample": {
+                "median": -0.4058134097064393,
+                "first_quartile": -0.5305603218345344,
+                "third_quartile": -0.16004154140127083,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.41080168547453705
+              }
+            },
+            "2": {
+              "expected": {
+                "median": -0.4058078365344927,
+                "first_quartile": -0.5305559063632663,
+                "third_quartile": -0.16004066396522681,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.4107615408328517
+              },
+              "sample": {
+                "median": -0.4058076050673717,
+                "first_quartile": -0.5305603218345344,
+                "third_quartile": -0.16004154140127083,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.41076262297453703
+              }
+            },
+            "3": {
+              "expected": {
+                "median": -0.4058133865900735,
+                "first_quartile": -0.5305603218345344,
+                "third_quartile": -0.16003968535491123,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.4107895382809349
+              },
+              "sample": {
+                "median": -0.40581340970643925,
+                "first_quartile": -0.5305603218345344,
+                "third_quartile": -0.16004154140127083,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.41079210069444444
+              }
+            },
+            "4": {
+              "expected": {
+                "median": -0.40581338871332995,
+                "first_quartile": -0.530553030540378,
+                "third_quartile": -0.16004154170420276,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.4107998091436769
+              },
+              "sample": {
+                "median": -0.40581340970643925,
+                "first_quartile": -0.5305570088210173,
+                "third_quartile": -0.16004154140127083,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.4107995153356481
+              }
+            }
+          }
+        },
+        "shared_scorer_hammer": {
+          "inference": "sample",
+          "median_mean": -0.9777338502973553,
+          "median_std": 0.0025879806554441817,
+          "seeds": {
+            "0": {
+              "sample": {
+                "median": -0.9784317736596349,
+                "first_quartile": -0.9916181067407875,
+                "third_quartile": -0.9396025781110376,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.9733542021163184
+              }
+            },
+            "1": {
+              "sample": {
+                "median": -0.9784654787522563,
+                "first_quartile": -0.9912080457581959,
+                "third_quartile": -0.9014010354950318,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.9561002445617842
+              }
+            },
+            "2": {
+              "sample": {
+                "median": -0.9797669395907443,
+                "first_quartile": -0.9914070277781485,
+                "third_quartile": -0.9130824813321236,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.9587099386078779
+              }
+            },
+            "3": {
+              "sample": {
+                "median": -0.9726605656231777,
+                "first_quartile": -0.9904861991547771,
+                "third_quartile": -0.9020881209965153,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.9581154796095247
+              }
+            },
+            "4": {
+              "sample": {
+                "median": -0.9793444938609632,
+                "first_quartile": -0.9907268690051569,
+                "third_quartile": -0.9040707529883613,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.9555038668944041
+              }
+            }
+          }
+        }
+      },
+      "circuit_types": {
+        "bv": {
+          "identity": {
+            "median": 0.0,
+            "first_quartile": 0.0,
+            "third_quartile": 0.0,
+            "improved_fraction": 0.0
+          },
+          "oracle": {
+            "median": -0.9986502952749416,
+            "first_quartile": -0.9990915264947701,
+            "third_quartile": -0.9978437602573558,
+            "improved_fraction": 1.0
+          },
+          "hammer": {
+            "median": -0.6050117018365241,
+            "first_quartile": -0.6432257631742537,
+            "third_quartile": -0.5777136560024239,
+            "improved_fraction": 1.0
+          },
+          "hammer_twice": {
+            "median": -0.9313882804043997,
+            "first_quartile": -0.9465566349102282,
+            "third_quartile": -0.901612432612393,
+            "improved_fraction": 1.0
+          },
+          "shared_scorer": {
+            "median": -0.1423188701499732,
+            "first_quartile": -0.15933658553552607,
+            "third_quartile": -0.12253880730727149,
+            "improved_fraction": 1.0
+          },
+          "shared_scorer_hammer": {
+            "median": -0.9003116383726875,
+            "first_quartile": -0.9117270017602275,
+            "third_quartile": -0.8686473515452051,
+            "improved_fraction": 1.0
+          }
+        },
+        "ghz": {
+          "identity": {
+            "median": 0.0,
+            "first_quartile": 0.0,
+            "third_quartile": 0.0,
+            "improved_fraction": 0.0
+          },
+          "oracle": {
+            "median": -0.9981842840042688,
+            "first_quartile": -0.998778561084195,
+            "third_quartile": -0.9971735485411259,
+            "improved_fraction": 1.0
+          },
+          "hammer": {
+            "median": -0.929402425885019,
+            "first_quartile": -0.9300813506096134,
+            "third_quartile": -0.92889484332721,
+            "improved_fraction": 1.0
+          },
+          "hammer_twice": {
+            "median": -0.9922490728945619,
+            "first_quartile": -0.9976701648494251,
+            "third_quartile": -0.9802135380375008,
+            "improved_fraction": 1.0
+          },
+          "shared_scorer": {
+            "median": -0.5367519687414594,
+            "first_quartile": -0.541528165400197,
+            "third_quartile": -0.5309525399204721,
+            "improved_fraction": 1.0
+          },
+          "shared_scorer_hammer": {
+            "median": -0.9921785014848508,
+            "first_quartile": -0.9933721172939511,
+            "third_quartile": -0.9911403136480681,
+            "improved_fraction": 1.0
+          }
+        },
+        "hidden_shift": {
+          "identity": {
+            "median": 0.0,
+            "first_quartile": 0.0,
+            "third_quartile": 0.0,
+            "improved_fraction": 0.0
+          },
+          "oracle": {
+            "median": -0.9989252934656716,
+            "first_quartile": -0.9995764576163401,
+            "third_quartile": -0.9983876505778919,
+            "improved_fraction": 1.0
+          },
+          "hammer": {
+            "median": -0.8316828004256409,
+            "first_quartile": -0.8339017371200945,
+            "third_quartile": -0.826562643493965,
+            "improved_fraction": 1.0
+          },
+          "hammer_twice": {
+            "median": -0.9546108253812022,
+            "first_quartile": -0.9659067000506971,
+            "third_quartile": -0.9467215046181008,
+            "improved_fraction": 1.0
+          },
+          "shared_scorer": {
+            "median": -0.40581136027213266,
+            "first_quartile": -0.4070698102654803,
+            "third_quartile": -0.4003990128583862,
+            "improved_fraction": 1.0
+          },
+          "shared_scorer_hammer": {
+            "median": -0.9789337636653651,
+            "first_quartile": -0.9803035257549474,
+            "third_quartile": -0.9754757658400187,
+            "improved_fraction": 1.0
+          }
+        }
+      },
+      "median_intervals": {
+        "identity": [
+          0.0,
+          0.0
+        ],
+        "oracle": [
+          -0.9989518063869931,
+          -0.9982945282252245
+        ],
+        "hammer": [
+          -0.8352182572301302,
+          -0.8254245304144279
+        ],
+        "hammer_twice": [
+          -0.9675342953206936,
+          -0.9474166010426067
+        ],
+        "shared_scorer": [
+          -0.4103067882720078,
+          -0.39866487991599237
+        ],
+        "shared_scorer_hammer": [
+          -0.9809637067073931,
+          -0.9708697486270959
+        ]
+      },
+      "comparisons": {
+        "shared_scorer": {
+          "baseline": "hammer_twice",
+          "median_difference": 0.5479725511489303,
+          "difference_low": 0.5317008146050579,
+          "difference_high": 0.5684703886003719,
+          "first_better_fraction": 0.0,
+          "wilcoxon_p": 1.6295557943119325e-11
+        },
+        "shared_scorer_hammer": {
+          "baseline": "hammer_twice",
+          "median_difference": 0.0009830472176542426,
+          "difference_low": -0.011667927814917378,
+          "difference_high": 0.006672162296643247,
+          "first_better_fraction": 0.48333333333333334,
+          "wilcoxon_p": 0.7909958203557419
+        }
+      }
+    },
+    "80": {
+      "num_circuits": 60,
+      "baselines": {
+        "identity": {
+          "median": 0.0,
+          "first_quartile": 0.0,
+          "third_quartile": 0.0,
+          "improved_fraction": 0.0,
+          "mean_support_probability": 0.04118652343749999
+        },
+        "oracle": {
+          "median": -0.999289676320106,
+          "first_quartile": -1.0,
+          "third_quartile": -0.9984295533391552,
+          "improved_fraction": 1.0,
+          "mean_support_probability": 1.0
+        },
+        "hammer": {
+          "median": -0.7110570605345907,
+          "first_quartile": -0.8879872062045074,
+          "third_quartile": -0.3592145348279717,
+          "improved_fraction": 1.0,
+          "mean_support_probability": 0.6519672851168927
+        },
+        "hammer_twice": {
+          "median": -0.9815443199750222,
+          "first_quartile": -0.9976823024752265,
+          "third_quartile": -0.9079626036484169,
+          "improved_fraction": 1.0,
+          "mean_support_probability": 0.9906989274812331
+        }
+      },
+      "models": {
+        "shared_scorer": {
+          "inference": "expected",
+          "median_mean": -0.2056812475526552,
+          "median_std": 0.00032969155302051215,
+          "seeds": {
+            "0": {
+              "expected": {
+                "median": -0.20502190683199892,
+                "first_quartile": -0.42051317246546877,
+                "third_quartile": -0.0514796518132505,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.24905437508399636
+              },
+              "sample": {
+                "median": -0.2049691829559258,
+                "first_quartile": -0.42051317246546877,
+                "third_quartile": -0.05152043252790829,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.2490541811342593
+              }
+            },
+            "1": {
+              "expected": {
+                "median": -0.20584942869200556,
+                "first_quartile": -0.42051317246546877,
+                "third_quartile": -0.052156721952424163,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.2496434483804775
+              },
+              "sample": {
+                "median": -0.20584948276284365,
+                "first_quartile": -0.42051317246546877,
+                "third_quartile": -0.052160712707459485,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.24964319299768523
+              }
+            },
+            "2": {
+              "expected": {
+                "median": -0.20584620755571137,
+                "first_quartile": -0.4205130436834371,
+                "third_quartile": -0.052157810584481865,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.2496417740452819
+              },
+              "sample": {
+                "median": -0.20584394848351745,
+                "first_quartile": -0.42051317246546877,
+                "third_quartile": -0.052160712707459485,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.24964102285879633
+              }
+            },
+            "3": {
+              "expected": {
+                "median": -0.20583921732798,
+                "first_quartile": -0.42051317246546877,
+                "third_quartile": -0.051977631061310786,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.24957507258647607
+              },
+              "sample": {
+                "median": -0.20583287256920077,
+                "first_quartile": -0.42051317246546877,
+                "third_quartile": -0.05199181130342643,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.24958025896990746
+              }
+            },
+            "4": {
+              "expected": {
+                "median": -0.20584947735558023,
+                "first_quartile": -0.42051276341139693,
+                "third_quartile": -0.05216064544880006,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.2496443593676668
+              },
+              "sample": {
+                "median": -0.20584948276284365,
+                "first_quartile": -0.42051317246546877,
+                "third_quartile": -0.052160712707459485,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.24964373553240746
+              }
+            }
+          }
+        },
+        "shared_scorer_hammer": {
+          "inference": "sample",
+          "median_mean": -0.9623207415982012,
+          "median_std": 0.0016602372974320212,
+          "seeds": {
+            "0": {
+              "sample": {
+                "median": -0.961873608206413,
+                "first_quartile": -0.990590861467475,
+                "third_quartile": -0.8692517426207553,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.9666459741411387
+              }
+            },
+            "1": {
+              "sample": {
+                "median": -0.9606850971754164,
+                "first_quartile": -0.9902375075746801,
+                "third_quartile": -0.7898682110774421,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.91417417245033
+              }
+            },
+            "2": {
+              "sample": {
+                "median": -0.9619909354107701,
+                "first_quartile": -0.9903806855649482,
+                "third_quartile": -0.8456995985794613,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.9427720072703237
+              }
+            },
+            "3": {
+              "sample": {
+                "median": -0.9655129371173095,
+                "first_quartile": -0.9887653335602602,
+                "third_quartile": -0.8451808682013677,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.9306017441613207
+              }
+            },
+            "4": {
+              "sample": {
+                "median": -0.9615411300810979,
+                "first_quartile": -0.9889576061300454,
+                "third_quartile": -0.7910814262755186,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.9124645691061399
+              }
+            }
+          }
+        }
+      },
+      "circuit_types": {
+        "bv": {
+          "identity": {
+            "median": 0.0,
+            "first_quartile": 0.0,
+            "third_quartile": 0.0,
+            "improved_fraction": 0.0
+          },
+          "oracle": {
+            "median": -0.9986887062247892,
+            "first_quartile": -0.9991040737181859,
+            "third_quartile": -0.9978962036194245,
+            "improved_fraction": 1.0
+          },
+          "hammer": {
+            "median": -0.33411797277976946,
+            "first_quartile": -0.35775021914540095,
+            "third_quartile": -0.31949253516481,
+            "improved_fraction": 1.0
+          },
+          "hammer_twice": {
+            "median": -0.8901638463137704,
+            "first_quartile": -0.9044467490465188,
+            "third_quartile": -0.85647210966406,
+            "improved_fraction": 1.0
+          },
+          "shared_scorer": {
+            "median": -0.03889298785954597,
+            "first_quartile": -0.05147753831150269,
+            "third_quartile": -0.03281167286480621,
+            "improved_fraction": 1.0
+          },
+          "shared_scorer_hammer": {
+            "median": -0.805172822086144,
+            "first_quartile": -0.8388156936994957,
+            "third_quartile": -0.7724046455636631,
+            "improved_fraction": 1.0
+          }
+        },
+        "ghz": {
+          "identity": {
+            "median": 0.0,
+            "first_quartile": 0.0,
+            "third_quartile": 0.0,
+            "improved_fraction": 0.0
+          },
+          "oracle": {
+            "median": -0.9988832049097187,
+            "first_quartile": -0.999559544927269,
+            "third_quartile": -0.9983229607142091,
+            "improved_fraction": 1.0
+          },
+          "hammer": {
+            "median": -0.8886354544386431,
+            "first_quartile": -0.889574808095301,
+            "third_quartile": -0.8880243317109189,
+            "improved_fraction": 1.0
+          },
+          "hammer_twice": {
+            "median": -0.9815443199750222,
+            "first_quartile": -0.992954950612926,
+            "third_quartile": -0.9759424171865432,
+            "improved_fraction": 1.0
+          },
+          "shared_scorer": {
+            "median": -0.42500906021236784,
+            "first_quartile": -0.4268463104944083,
+            "third_quartile": -0.42137170103901267,
+            "improved_fraction": 1.0
+          },
+          "shared_scorer_hammer": {
+            "median": -0.989824547972509,
+            "first_quartile": -0.9908035559639635,
+            "third_quartile": -0.9891441381442221,
+            "improved_fraction": 1.0
+          }
+        },
+        "hidden_shift": {
+          "identity": {
+            "median": 0.0,
+            "first_quartile": 0.0,
+            "third_quartile": 0.0,
+            "improved_fraction": 0.0
+          },
+          "oracle": {
+            "median": -1.0,
+            "first_quartile": -1.0,
+            "third_quartile": -1.0,
+            "improved_fraction": 1.0
+          },
+          "hammer": {
+            "median": -0.7110570605345907,
+            "first_quartile": -0.7170078154983515,
+            "third_quartile": -0.701788311110623,
+            "improved_fraction": 1.0
+          },
+          "hammer_twice": {
+            "median": -0.9977860706051177,
+            "first_quartile": -0.9979762558269006,
+            "third_quartile": -0.9976832971358944,
+            "improved_fraction": 1.0
+          },
+          "shared_scorer": {
+            "median": -0.20578662489856697,
+            "first_quartile": -0.2075267328155995,
+            "third_quartile": -0.20402218940833744,
+            "improved_fraction": 1.0
+          },
+          "shared_scorer_hammer": {
+            "median": -0.9619129680704552,
+            "first_quartile": -0.9635104940725898,
+            "third_quartile": -0.9608388493079899,
+            "improved_fraction": 1.0
+          }
+        }
+      },
+      "median_intervals": {
+        "identity": [
+          0.0,
+          0.0
+        ],
+        "oracle": [
+          -0.9998911837036715,
+          -0.9989439360344703
+        ],
+        "hammer": [
+          -0.7226154010214287,
+          -0.6989642814336701
+        ],
+        "hammer_twice": [
+          -0.9952977010149323,
+          -0.9736652398682241
+        ],
+        "shared_scorer": [
+          -0.20940688268143753,
+          -0.2032516686465505
+        ],
+        "shared_scorer_hammer": [
+          -0.9638721678053102,
+          -0.9609263667247927
+        ]
+      },
+      "comparisons": {
+        "shared_scorer": {
+          "baseline": "hammer_twice",
+          "median_difference": 0.7911636855581733,
+          "difference_low": 0.7805967952637043,
+          "difference_high": 0.7941319005674591,
+          "first_better_fraction": 0.0,
+          "wilcoxon_p": 1.6295557943119325e-11
+        },
+        "shared_scorer_hammer": {
+          "baseline": "hammer_twice",
+          "median_difference": 0.03545975061981199,
+          "difference_low": 0.034033293351245,
+          "difference_high": 0.03653554697357608,
+          "first_better_fraction": 0.23333333333333334,
+          "wilcoxon_p": 4.898722733966646e-08
+        }
+      }
+    },
+    "100": {
+      "num_circuits": 60,
+      "baselines": {
+        "identity": {
+          "median": 0.0,
+          "first_quartile": 0.0,
+          "third_quartile": 0.0,
+          "improved_fraction": 0.0,
+          "mean_support_probability": 0.016999059606481483
+        },
+        "oracle": {
+          "median": -0.999327900125291,
+          "first_quartile": -1.0,
+          "third_quartile": -0.9984488524518692,
+          "improved_fraction": 1.0,
+          "mean_support_probability": 1.0
+        },
+        "hammer": {
+          "median": -0.39036836018753945,
+          "first_quartile": -0.7998646033820295,
+          "third_quartile": -0.329091744290964,
+          "improved_fraction": 1.0,
+          "mean_support_probability": 0.5018336121962997
+        },
+        "hammer_twice": {
+          "median": -0.9694393312304519,
+          "first_quartile": -0.9848652463641481,
+          "third_quartile": -0.8998011576874657,
+          "improved_fraction": 1.0,
+          "mean_support_probability": 0.9803004830041397
+        }
+      },
+      "models": {
+        "shared_scorer": {
+          "inference": "expected",
+          "median_mean": -0.055935721321787014,
+          "median_std": 0.00046107507585213254,
+          "seeds": {
+            "0": {
+              "expected": {
+                "median": -0.055621445338019666,
+                "first_quartile": -0.28858038366543803,
+                "third_quartile": -0.013211672525182374,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.13102873243115568
+              },
+              "sample": {
+                "median": -0.05563989970702686,
+                "first_quartile": -0.2885804462088235,
+                "third_quartile": -0.013266974520132088,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.13104112413194446
+              }
+            },
+            "1": {
+              "expected": {
+                "median": -0.05628825415051784,
+                "first_quartile": -0.2885804427334521,
+                "third_quartile": -0.019357559783647605,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.13279601521656365
+              },
+              "sample": {
+                "median": -0.05629271550572024,
+                "first_quartile": -0.2885804462088235,
+                "third_quartile": -0.019355648597057247,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.1327982132523148
+              }
+            },
+            "2": {
+              "expected": {
+                "median": -0.05629602274655185,
+                "first_quartile": -0.2885804347423777,
+                "third_quartile": -0.019346469691903675,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.13271983620822775
+              },
+              "sample": {
+                "median": -0.056298155255056506,
+                "first_quartile": -0.2885804462088235,
+                "third_quartile": -0.019344787649765525,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.13271719473379628
+              }
+            },
+            "3": {
+              "expected": {
+                "median": -0.055174899279086614,
+                "first_quartile": -0.2885804462088235,
+                "third_quartile": -0.018890885687535927,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.13220283384402542
+              },
+              "sample": {
+                "median": -0.055083148441207624,
+                "first_quartile": -0.2885804462088235,
+                "third_quartile": -0.018940190288638054,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.13220070167824077
+              }
+            },
+            "4": {
+              "expected": {
+                "median": -0.05629798509475911,
+                "first_quartile": -0.2885804462088235,
+                "third_quartile": -0.019371200685929332,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.13274623583812545
+              },
+              "sample": {
+                "median": -0.056298155255056506,
+                "first_quartile": -0.2885804462088235,
+                "third_quartile": -0.019371941610613046,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.13274341724537037
+              }
+            }
+          }
+        },
+        "shared_scorer_hammer": {
+          "inference": "sample",
+          "median_mean": -0.9174620929234634,
+          "median_std": 0.03478675424371373,
+          "seeds": {
+            "0": {
+              "sample": {
+                "median": -0.9850136438087744,
+                "first_quartile": -0.9956752454906672,
+                "third_quartile": -0.723504073795142,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.974315493111018
+              }
+            },
+            "1": {
+              "sample": {
+                "median": -0.9106406207368776,
+                "first_quartile": -0.9823179864292853,
+                "third_quartile": -0.7981259918780483,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.8976915247078754
+              }
+            },
+            "2": {
+              "sample": {
+                "median": -0.885773916126831,
+                "first_quartile": -0.9834864962527157,
+                "third_quartile": -0.6740840304661149,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.9484674250282126
+              }
+            },
+            "3": {
+              "sample": {
+                "median": -0.900203418235486,
+                "first_quartile": -0.9822052792812797,
+                "third_quartile": -0.8439348913407697,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.9140901632006404
+              }
+            },
+            "4": {
+              "sample": {
+                "median": -0.9056788657093475,
+                "first_quartile": -0.9812564990347407,
+                "third_quartile": -0.7978128109128102,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.9192117851197845
+              }
+            }
+          }
+        }
+      },
+      "circuit_types": {
+        "bv": {
+          "identity": {
+            "median": 0.0,
+            "first_quartile": 0.0,
+            "third_quartile": 0.0,
+            "improved_fraction": 0.0
+          },
+          "oracle": {
+            "median": -0.9986903257275499,
+            "first_quartile": -0.9991064808089125,
+            "third_quartile": -0.9978995220659332,
+            "improved_fraction": 1.0
+          },
+          "hammer": {
+            "median": -0.3030834188451102,
+            "first_quartile": -0.3289774393164825,
+            "third_quartile": -0.2877469859385916,
+            "improved_fraction": 1.0
+          },
+          "hammer_twice": {
+            "median": -0.8439593884591228,
+            "first_quartile": -0.8982883165018918,
+            "third_quartile": -0.8109133994396065,
+            "improved_fraction": 1.0
+          },
+          "shared_scorer": {
+            "median": -0.012665249433179345,
+            "first_quartile": -0.018436657068657394,
+            "third_quartile": -0.0094395434755888,
+            "improved_fraction": 1.0
+          },
+          "shared_scorer_hammer": {
+            "median": -0.7429993121999063,
+            "first_quartile": -0.7896089255271007,
+            "third_quartile": -0.684921837285013,
+            "improved_fraction": 1.0
+          }
+        },
+        "ghz": {
+          "identity": {
+            "median": 0.0,
+            "first_quartile": 0.0,
+            "third_quartile": 0.0,
+            "improved_fraction": 0.0
+          },
+          "oracle": {
+            "median": -0.998946136308636,
+            "first_quartile": -0.9995845371639327,
+            "third_quartile": -0.9984151071760404,
+            "improved_fraction": 1.0
+          },
+          "hammer": {
+            "median": -0.8016524350026825,
+            "first_quartile": -0.8064241683981671,
+            "third_quartile": -0.8000486196490751,
+            "improved_fraction": 1.0
+          },
+          "hammer_twice": {
+            "median": -0.9694393312304519,
+            "first_quartile": -0.9863842417070587,
+            "third_quartile": -0.9516120387571738,
+            "improved_fraction": 1.0
+          },
+          "shared_scorer": {
+            "median": -0.28958071034792043,
+            "first_quartile": -0.2909829748005985,
+            "third_quartile": -0.2885979948303153,
+            "improved_fraction": 1.0
+          },
+          "shared_scorer_hammer": {
+            "median": -0.9828602125428215,
+            "first_quartile": -0.9838291903668125,
+            "third_quartile": -0.9821565103835066,
+            "improved_fraction": 1.0
+          }
+        },
+        "hidden_shift": {
+          "identity": {
+            "median": 0.0,
+            "first_quartile": 0.0,
+            "third_quartile": 0.0,
+            "improved_fraction": 0.0
+          },
+          "oracle": {
+            "median": -1.0,
+            "first_quartile": -1.0,
+            "third_quartile": -1.0,
+            "improved_fraction": 1.0
+          },
+          "hammer": {
+            "median": -0.39036836018753945,
+            "first_quartile": -0.39758552464322916,
+            "third_quartile": -0.38413278367224385,
+            "improved_fraction": 1.0
+          },
+          "hammer_twice": {
+            "median": -0.9847815699410698,
+            "first_quartile": -0.9861429710981127,
+            "third_quartile": -0.9838767596604406,
+            "improved_fraction": 1.0
+          },
+          "shared_scorer": {
+            "median": -0.055896406414036565,
+            "first_quartile": -0.057209045448754776,
+            "third_quartile": -0.0550298962254859,
+            "improved_fraction": 1.0
+          },
+          "shared_scorer_hammer": {
+            "median": -0.9056788657093475,
+            "first_quartile": -0.9132001492202222,
+            "third_quartile": -0.8988191023218084,
+            "improved_fraction": 1.0
+          }
+        }
+      },
+      "median_intervals": {
+        "identity": [
+          0.0,
+          0.0
+        ],
+        "oracle": [
+          -0.9998914152930701,
+          -0.9989749430523918
+        ],
+        "hammer": [
+          -0.4028499559592327,
+          -0.3720402690559523
+        ],
+        "hammer_twice": [
+          -0.9835152507957869,
+          -0.9407911796556407
+        ],
+        "shared_scorer": [
+          -0.05784295165503021,
+          -0.054565727443550205
+        ],
+        "shared_scorer_hammer": [
+          -0.9212206828276813,
+          -0.9143858530222946
+        ]
+      },
+      "comparisons": {
+        "shared_scorer": {
+          "baseline": "hammer_twice",
+          "median_difference": 0.8306322817875124,
+          "difference_low": 0.7743764157720907,
+          "difference_high": 0.9055552572195547,
+          "first_better_fraction": 0.0,
+          "wilcoxon_p": 1.6295557943119325e-11
+        },
+        "shared_scorer_hammer": {
+          "baseline": "hammer_twice",
+          "median_difference": 0.06451331091873269,
+          "difference_low": 0.058196992283747306,
+          "difference_high": 0.06704516944671692,
+          "first_better_fraction": 0.23333333333333334,
+          "wilcoxon_p": 1.0238513907139186e-07
+        }
+      }
+    },
+    "112": {
+      "num_circuits": 60,
+      "baselines": {
+        "identity": {
+          "median": 0.0,
+          "first_quartile": 0.0,
+          "third_quartile": 0.0,
+          "improved_fraction": 0.0,
+          "mean_support_probability": 0.008439308449074074
+        },
+        "oracle": {
+          "median": -0.9993446915629753,
+          "first_quartile": -1.0,
+          "third_quartile": -0.9984845753045586,
+          "improved_fraction": 1.0,
+          "mean_support_probability": 1.0
+        },
+        "hammer": {
+          "median": -0.3119225856894,
+          "first_quartile": -0.6733545665259464,
+          "third_quartile": -0.26505928044188837,
+          "improved_fraction": 1.0,
+          "mean_support_probability": 0.4167963509760685
+        },
+        "hammer_twice": {
+          "median": -0.9474786330096713,
+          "first_quartile": -0.972174711617825,
+          "third_quartile": -0.8480415097745319,
+          "improved_fraction": 1.0,
+          "mean_support_probability": 0.9552699081487546
+        }
+      },
+      "models": {
+        "shared_scorer": {
+          "inference": "expected",
+          "median_mean": -0.01781322007133038,
+          "median_std": 0.001895787473486838,
+          "seeds": {
+            "0": {
+              "expected": {
+                "median": -0.014300068496103435,
+                "first_quartile": -0.2010516068723248,
+                "third_quartile": -0.0016977579186263942,
+                "improved_fraction": 0.9833333333333333,
+                "mean_support_probability": 0.07994341066616335
+              },
+              "sample": {
+                "median": -0.014158376704294946,
+                "first_quartile": -0.20105314468614574,
+                "third_quartile": -0.0016171481072631824,
+                "improved_fraction": 0.9833333333333333,
+                "mean_support_probability": 0.07990885416666665
+              }
+            },
+            "1": {
+              "expected": {
+                "median": -0.019083476204822085,
+                "first_quartile": -0.201053090079125,
+                "third_quartile": -0.005269538626909796,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.08254502066208431
+              },
+              "sample": {
+                "median": -0.019059872666460163,
+                "first_quartile": -0.20105314468614574,
+                "third_quartile": -0.005334118838219343,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.08254267939814813
+              }
+            },
+            "2": {
+              "expected": {
+                "median": -0.019168953598451884,
+                "first_quartile": -0.20105304785009906,
+                "third_quartile": -0.0027482809737676274,
+                "improved_fraction": 0.9333333333333333,
+                "mean_support_probability": 0.0818536669555511
+              },
+              "sample": {
+                "median": -0.019146728760868176,
+                "first_quartile": -0.20105314468614574,
+                "third_quartile": -0.002838177246309785,
+                "improved_fraction": 0.9333333333333333,
+                "mean_support_probability": 0.08184642650462963
+              }
+            },
+            "3": {
+              "expected": {
+                "median": -0.017312681184543467,
+                "first_quartile": -0.20105312908348194,
+                "third_quartile": -0.003518613296436682,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.08162377850956679
+              },
+              "sample": {
+                "median": -0.017323562179769023,
+                "first_quartile": -0.20105314468614574,
+                "third_quartile": -0.0035381907377306956,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.08162037037037036
+              }
+            },
+            "4": {
+              "expected": {
+                "median": -0.019200920872731023,
+                "first_quartile": -0.20105314468614574,
+                "third_quartile": -0.0028068401411078104,
+                "improved_fraction": 0.9833333333333333,
+                "mean_support_probability": 0.08194595534281453
+              },
+              "sample": {
+                "median": -0.019201014924993518,
+                "first_quartile": -0.20105314468614574,
+                "third_quartile": -0.002843481475009546,
+                "improved_fraction": 0.9833333333333333,
+                "mean_support_probability": 0.08194408275462962
+              }
+            }
+          }
+        },
+        "shared_scorer_hammer": {
+          "inference": "sample",
+          "median_mean": -0.8886086888291723,
+          "median_std": 0.05516970608885245,
+          "seeds": {
+            "0": {
+              "sample": {
+                "median": -0.9566509484055401,
+                "first_quartile": -0.9766047168727672,
+                "third_quartile": -0.6955593613779838,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.9180949939644861
+              }
+            },
+            "1": {
+              "sample": {
+                "median": -0.8317057537828221,
+                "first_quartile": -0.9678639884991102,
+                "third_quartile": -0.777437052795502,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.8660173916286434
+              }
+            },
+            "2": {
+              "sample": {
+                "median": -0.9502392594538717,
+                "first_quartile": -0.9729487777846338,
+                "third_quartile": -0.611661148244347,
+                "improved_fraction": 0.9833333333333333,
+                "mean_support_probability": 0.905606958739329
+              }
+            },
+            "3": {
+              "sample": {
+                "median": -0.8734926527021507,
+                "first_quartile": -0.9747222450341289,
+                "third_quartile": -0.753766208371153,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.8791263314308327
+              }
+            },
+            "4": {
+              "sample": {
+                "median": -0.830954829801477,
+                "first_quartile": -0.9692501657727965,
+                "third_quartile": -0.7319545000373575,
+                "improved_fraction": 1.0,
+                "mean_support_probability": 0.8578533470953452
+              }
+            }
+          }
+        }
+      },
+      "circuit_types": {
+        "bv": {
+          "identity": {
+            "median": 0.0,
+            "first_quartile": 0.0,
+            "third_quartile": 0.0,
+            "improved_fraction": 0.0
+          },
+          "oracle": {
+            "median": -0.9986920332030569,
+            "first_quartile": -0.9991073646929026,
+            "third_quartile": -0.9979000811633338,
+            "improved_fraction": 1.0
+          },
+          "hammer": {
+            "median": -0.2913635943416477,
+            "first_quartile": -0.32746087300196935,
+            "third_quartile": -0.2486282379278907,
+            "improved_fraction": 1.0
+          },
+          "hammer_twice": {
+            "median": -0.743968254346233,
+            "first_quartile": -0.82181104629544,
+            "third_quartile": -0.6557815216466558,
+            "improved_fraction": 1.0
+          },
+          "shared_scorer": {
+            "median": -0.0015765460653832148,
+            "first_quartile": -0.003487027242349329,
+            "third_quartile": -0.0007065379560216139,
+            "improved_fraction": 0.94
+          },
+          "shared_scorer_hammer": {
+            "median": -0.6658651776949491,
+            "first_quartile": -0.7380483033740688,
+            "third_quartile": -0.5891712244605513,
+            "improved_fraction": 0.99
+          }
+        },
+        "ghz": {
+          "identity": {
+            "median": 0.0,
+            "first_quartile": 0.0,
+            "third_quartile": 0.0,
+            "improved_fraction": 0.0
+          },
+          "oracle": {
+            "median": -0.9989714045216418,
+            "first_quartile": -0.9995936138847847,
+            "third_quartile": -0.9984522994119818,
+            "improved_fraction": 1.0
+          },
+          "hammer": {
+            "median": -0.6839022038389952,
+            "first_quartile": -0.6892947284794002,
+            "third_quartile": -0.6739397368057413,
+            "improved_fraction": 1.0
+          },
+          "hammer_twice": {
+            "median": -0.9759852575715761,
+            "first_quartile": -0.9895945533746552,
+            "third_quartile": -0.9483947588635758,
+            "improved_fraction": 1.0
+          },
+          "shared_scorer": {
+            "median": -0.2032937805729061,
+            "first_quartile": -0.20694008789936089,
+            "third_quartile": -0.2010596862128094,
+            "improved_fraction": 1.0
+          },
+          "shared_scorer_hammer": {
+            "median": -0.9731817449251758,
+            "first_quartile": -0.9754429542226485,
+            "third_quartile": -0.9698190394372493,
+            "improved_fraction": 1.0
+          }
+        },
+        "hidden_shift": {
+          "identity": {
+            "median": 0.0,
+            "first_quartile": 0.0,
+            "third_quartile": 0.0,
+            "improved_fraction": 0.0
+          },
+          "oracle": {
+            "median": -1.0,
+            "first_quartile": -1.0,
+            "third_quartile": -1.0,
+            "improved_fraction": 1.0
+          },
+          "hammer": {
+            "median": -0.2664059974309999,
+            "first_quartile": -0.2964834418442529,
+            "third_quartile": -0.2614080894254251,
+            "improved_fraction": 1.0
+          },
+          "hammer_twice": {
+            "median": -0.955336103162213,
+            "first_quartile": -0.9674124871365459,
+            "third_quartile": -0.9490962212066377,
+            "improved_fraction": 1.0
+          },
+          "shared_scorer": {
+            "median": -0.01855178018578075,
+            "first_quartile": -0.019603162710079447,
+            "third_quartile": -0.01719585577877012,
+            "improved_fraction": 1.0
+          },
+          "shared_scorer_hammer": {
+            "median": -0.8734926527021507,
+            "first_quartile": -0.9495806442596151,
+            "third_quartile": -0.8349992557943671,
+            "improved_fraction": 1.0
+          }
+        }
+      },
+      "median_intervals": {
+        "identity": [
+          0.0,
+          0.0
+        ],
+        "oracle": [
+          -0.9998914765697915,
+          -0.9989945109690794
+        ],
+        "hammer": [
+          -0.34581814048404197,
+          -0.2885829268189629
+        ],
+        "hammer_twice": [
+          -0.9584861260428154,
+          -0.931604658835835
+        ],
+        "shared_scorer": [
+          -0.019043209048357962,
+          -0.016653397767806784
+        ],
+        "shared_scorer_hammer": [
+          -0.9024401076963554,
+          -0.8730630365899635
+        ]
+      },
+      "comparisons": {
+        "shared_scorer": {
+          "baseline": "hammer_twice",
+          "median_difference": 0.7893017609317607,
+          "difference_low": 0.7729373352946671,
+          "difference_high": 0.8673544426795546,
+          "first_better_fraction": 0.0,
+          "wilcoxon_p": 1.6295557943119325e-11
+        },
+        "shared_scorer_hammer": {
+          "baseline": "hammer_twice",
+          "median_difference": 0.050145022753219415,
+          "difference_low": 0.023675684272350728,
+          "difference_high": 0.0677648575795603,
+          "first_better_fraction": 0.18333333333333332,
+          "wilcoxon_p": 9.065507517982283e-08
+        }
+      }
+    }
+  }
+}
