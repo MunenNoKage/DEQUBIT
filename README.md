@@ -399,10 +399,53 @@ A 20% error in the calibration changes the shared scorer by less than 0.01 up to
 qubits. A 50% error costs at most 0.04 there and 0.06 at 13 qubits, and the scorer still
 beats every classical method from 3 to 12 qubits.
 
+#### Radius
+
+The radius is the largest number of bits one action can flip. The main models use
+radius 2: keep the bitstring, flip one bit, or flip two bits.
+
+| Radius | Shared scorer | MLP | Data |
+|---|---|---|---|
+| 1 | -0.669 | -0.662 | first 5-qubit dataset, one action drawn per shot, 3 seeds |
+| 2 | -0.719 | -0.694 | same, 5 seeds |
+| 3 | -0.729 | -0.689 | same, 3 seeds |
+
+On dataset v4 (shared scorer, seed 0, 10 000 steps, validation):
+
+| Radius | 3 | 5 | 6 | 8 | 9 | 11 | Mean | Training time |
+|---|---|---|---|---|---|---|---|---|
+| 2 | -0.702 | -0.677 | -0.635 | -0.591 | -0.533 | -0.417 | -0.593 | 7 min |
+| 3 | -0.694 | -0.692 | -0.648 | -0.572 | -0.517 | -0.406 | -0.588 | 17 min |
+
+Radius 1 is clearly worse: flipping two bits at once is needed. Radius 3 is slightly better
+at 5 and 6 qubits and slightly worse from 8 qubits on, and on average the difference is
+smaller than the seed variation (0.008). There are two reasons why it does not help:
+
+- At radius 2 every bitstring with ideal probability is already within reach: some
+  measured shot is at most two flips away from it, at every size of dataset v5 (notebook
+  01). A larger radius adds more actions to choose from, but no new bitstrings to reach.
+- The number of actions grows quickly with the radius, and with it the time and memory
+  of training and correction:
+
+  | Qubits | Radius 1 | Radius 2 | Radius 3 |
+  |---|---|---|---|
+  | 5 | 6 | 16 | 26 |
+  | 11 | 12 | 67 | 232 |
+  | 13 | 14 | 92 | 378 |
+  | 63 | 64 | 2 017 | 41 728 |
+  | 112 | 113 | 6 329 | 234 249 |
+
+A larger radius would matter only on the large Clifford circuits, where many wrong shots
+differ from a correct output in more than two bits. Alone, the shared scorer raises the
+probability of the correct outputs from 0.09 to 0.41 at 63 qubits and from 0.009 to 0.08
+at 112. But there radius 3 would mean about 234 000 actions for every measured
+bitstring. Applying a correction twice, as HAMMER twice does, reaches further at a much
+lower cost.
+
 #### Other settings
 
 In the hyperparameter search on dataset v4, a learning rate of 3e-3, cosine decay,
-batches of 256 circuits, radius 3, a relative loss and wider networks all changed the
+batches of 256 circuits, a relative loss and wider networks all changed the
 result by less than the seed variation (0.008) or made it worse. Training for 30 000
 instead of 10 000 steps was the only clear gain. Applying the trained scorer twice
 over-corrects. These results, and the tests with fewer shots, are in
@@ -413,8 +456,9 @@ over-corrects. These results, and the tests with fewer shots, are in
 - All data is simulated. The method has not been tried on a real quantum computer.
 - Full noise simulation stops at 13 qubits. Larger circuits are Clifford circuits with
   approximated noise and only one or two correct outputs.
-- One action flips at most two bits. On very large circuits most wrong shots are further
-  away, and there HAMMER applied twice is better.
+- One action flips at most two bits. On very large circuits many wrong shots are further
+  away, and there HAMMER applied twice is better. Radius 3 would reach them, but needs
+  about 234 000 actions per bitstring at 112 qubits (see [Radius](#radius)).
 - A circuit family missing from training is corrected poorly, and QAOA not at all.
 - The models are trained for 45 shots per bitstring. On dataset v4, models trained with
   92 160 shots did not work on circuits with 1 024 shots; a model trained on randomly
