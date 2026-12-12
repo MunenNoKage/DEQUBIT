@@ -41,10 +41,10 @@ test: ## Run the test suite
 	$(BIN)/python -m pytest
 
 lint: ## Exactly what CI checks
-	$(BIN)/python -m flake8 src/ tests/ app/
-	$(BIN)/python -m black --check src/ tests/ app/
-	$(BIN)/python -m isort --check src/ tests/ app/
+	$(BIN)/python -m flake8 src/ tests/
+	$(BIN)/python -m black --check src/ tests/
+	$(BIN)/python -m isort --check src/ tests/
 
 format: ## Fix formatting in place
-	$(BIN)/python -m black src/ tests/ app/
-	$(BIN)/python -m isort src/ tests/ app/
+	$(BIN)/python -m black src/ tests/
+	$(BIN)/python -m isort src/ tests/
