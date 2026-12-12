@@ -5,6 +5,30 @@ everything is stored, and what the data does and does not guarantee.
 
 ---
 
+## 0. Version 5 (`fixed_data_generation.py`, current dataset)
+
+The current dataset `data_v5/` is made by `fixed_data_generation.py`. Everything
+below holds for it too, except:
+
+- **Shots** depend on N: `45 * 2**N` (360 at N = 3, 1440 at 5, 2880 at 6,
+  11 520 at 8, 23 040 at 9, 92 160 at 11, 184 320 at 12, 368 640 at 13), so every
+  bitstring gets about 45 shots on average.
+- **No random bricks.** A circuit is a stack of k circuits ("tasks") of the same
+  type, each with its own random parameters; k is drawn from `TASK_RANGES[type][N]`
+  (for example 1 to 4 Bernstein-Vazirani tasks at N = 11). The metadata stores
+  `num_tasks` instead of `num_bricks`.
+- **QAOA replaces QFT**: MaxCut on a random graph, one layer per task.
+- When the transpiler cannot route a circuit inside its qubit subset, it is
+  transpiled again on the couplings inside the subset only.
+
+Calibration, physical gate counts, the measured device qubits, the nested subsets
+and N = 12, 13 are stored exactly as in v4. The commands of the dataset are in the
+`data` target of the `Makefile`: 40 validation and 40 test circuits per (N, type)
+(20 at N = 12, 10 at N = 13), 500 training circuits per type (40 at N = 12, 15 at
+N = 13), phase estimation only up to N = 6.
+
+---
+
 ## 1. Goal
 
 Build a dataset for training a model that corrects noisy measurement shots of a
