@@ -55,6 +55,7 @@ METHOD_LABELS = {
     "mix_physical_fitted": "MIX, fitted physical rate",
     "linear_map": "Linear map",
     "hammer": "HAMMER",
+    "hammer_twice": "HAMMER twice",
     "mlp": "MLP",
     "shared_scorer": "Shared scorer",
     "per_qubit": "Per-qubit flip",
