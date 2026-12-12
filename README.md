@@ -13,10 +13,10 @@ appears gives the output distribution of the circuit. On a real device, noise fl
 of the measured bits, so the measured distribution differs from the ideal one. Error
 mitigation tries to recover the ideal distribution from the noisy shots.
 
-Neural networks can learn to map a whole noisy distribution to the ideal one [1]. For n
+Neural networks can learn to map a whole noisy distribution to the ideal one [[1]](#references). For n
 qubits such a distribution has 2^n numbers, about a million at 20 qubits, so this does not
-work for large circuits. Other methods predict a few expectation values [3], or use the
-fact that wrong bitstrings are usually close to correct ones [2, 4].
+work for large circuits. Other methods predict a few expectation values [[3]](#references), or use the
+fact that wrong bitstrings are usually close to correct ones [[2]](#references), [[4]](#references).
 
 DEQUBIT corrects one measured bitstring at a time. For every bitstring, the model gives
 the probability that it is correct and the probabilities that one or two of its bits were
@@ -146,12 +146,12 @@ Classical methods used for comparison:
 |---|---|
 | No correction | The noisy distribution itself |
 | Oracle | Shots drawn from the ideal distribution: what a noiseless device with the same number of shots would give |
-| Thresholding | Sets very small probabilities to zero [1] |
-| Readout inversion | Undoes the known readout errors of every qubit [1] |
-| Repolarizer | Treats part of the noise as a uniform background and removes it; the size of that part is fitted on training circuits [1] |
-| MIX | Readout inversion, then the repolarizer [1]. Three versions: the rate is fitted on training circuits, computed from the gates of each circuit and their known errors (physical rate), or the physical rate scaled by one fitted factor |
+| Thresholding | Sets very small probabilities to zero [[1]](#references) |
+| Readout inversion | Undoes the known readout errors of every qubit [[1]](#references) |
+| Repolarizer | Treats part of the noise as a uniform background and removes it; the size of that part is fitted on training circuits [[1]](#references) |
+| MIX | Readout inversion, then the repolarizer [[1]](#references). Three versions: the rate is fitted on training circuits, computed from the gates of each circuit and their known errors (physical rate), or the physical rate scaled by one fitted factor |
 | Linear map | A 2^n x 2^n matrix from noisy to ideal distributions, fitted on training circuits; it needs at least 2^n training circuits, so it stops at 9 qubits |
-| HAMMER | Moves probability to bitstrings with many frequently measured neighbours [4] |
+| HAMMER | Moves probability to bitstrings with many frequently measured neighbours [[4]](#references) |
 
 ## Results
 
