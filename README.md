@@ -281,6 +281,12 @@ once at 11 and 13.
   scorer is the only method here that helps on both kinds of circuits.
 - Per family at 112 qubits (HAMMER twice / scorer then HAMMER): Bernstein-Vazirani
   -0.837 / -0.701, hidden shift -0.955 / -0.867, GHZ -0.979 / -0.974.
+- The Clifford test circuits, evaluated once
+  ([`results/metrics_clifford_test.json`](results/metrics_clifford_test.json)), give the
+  same picture within 0.01 at every size. At 16 / 32 / 63 / 80 / 112 qubits HAMMER twice
+  reaches -0.981 / -0.988 / -0.955 / -0.982 / -0.947, the scorer then HAMMER -0.989 /
+  -0.993 / -0.978 / -0.962 / -0.889 and the scorer alone -0.844 / -0.744 / -0.406 /
+  -0.206 / -0.018.
 
 ### Ablations
 
