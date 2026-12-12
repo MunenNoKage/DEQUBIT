@@ -2,7 +2,7 @@
 
 One entry per experiment, newest first. Numbers come from the metrics files in
 `results/`: entries from 2026-12-12 on are on dataset v5, the entries of November on
-dataset v4 (`results/v4/`), those of October on the midterm data (`results/midterm/`).
+dataset v4 (`results/v4/`), those of October on the first 5-qubit dataset QEM-5Q (`results/qem5q/`).
 
 | Date | Experiment | Hypothesis | Median L1 relative change | Conclusion |
 |---|---|---|---|---|

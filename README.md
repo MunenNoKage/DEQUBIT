@@ -1,26 +1,46 @@
 # DEQUBIT
 
-Sequence-to-sequence denoising of quantum measurement bitstrings for scalable error
-mitigation.
+Correcting noisy quantum measurements one bitstring at a time.
 
 ![lint](../../actions/workflows/lint.yml/badge.svg)
 ![license](https://img.shields.io/badge/license-MIT-blue.svg)
 
-Status: models, baselines, training and evaluation implemented; results on the
-validation and test circuits of 3 to 13 qubits of dataset v5, and on Clifford circuits
-of 11 to 112 qubits. The Streamlit demo is not implemented yet.
+## What this project does
 
-## Problem
+A quantum circuit is run many times. Every run, called a shot, ends by measuring all
+qubits, which gives a bitstring such as `01101`. Counting how often each bitstring
+appears gives the output distribution of the circuit. On a real device, noise flips some
+of the measured bits, so the measured distribution differs from the ideal one. Error
+mitigation tries to recover the ideal distribution from the noisy shots.
 
-Quantum computers return their results as measured bitstrings, and hardware noise
-corrupts many of these measurements. Deep learning can turn a noisy output distribution
-into the ideal one [1], but a distribution over n qubits has 2^n entries, so this does
-not scale.
+Neural networks can learn to map a whole noisy distribution to the ideal one [1]. For n
+qubits such a distribution has 2^n numbers, about a million at 20 qubits, so this does not
+work for large circuits. Other methods predict a few expectation values [3], or use the
+fact that wrong bitstrings are usually close to correct ones [2, 4].
 
-DEQUBIT corrects single bitstrings instead. The model reads one noisy measured
-bitstring and chooses a small correction for it: keep it, or flip one or two bits. The
-corrected shots of a circuit form the mitigated distribution. The number of possible
-corrections grows with the square of the number of qubits instead of exponentially.
+DEQUBIT corrects one measured bitstring at a time. For every bitstring, the model gives
+the probability that it is correct and the probabilities that one or two of its bits were
+flipped by noise. Moving the shots according to these probabilities gives the corrected
+distribution. The model only looks at the measured bitstrings and their close neighbours,
+so nothing of size 2^n is needed.
+
+## Main result
+
+Test circuits, which were not used for any decision. The number is the median L1
+relative change over the circuits: -1 is a perfect correction, 0 is no change, and lower
+is better (details in [How results are measured](#how-results-are-measured)).
+
+| Qubits | 3 | 5 | 6 | 8 | 9 | 11 | 12 | 13 |
+|---|---|---|---|---|---|---|---|---|
+| Best classical method | -0.321 | -0.467 | -0.349 | -0.309 | -0.334 | -0.303 | -0.228 | -0.225 |
+| MLP, one model per size | -0.363 | -0.502 | -0.449 | **-0.451** | **-0.429** | **-0.482** | | |
+| Shared scorer, one model for all sizes | **-0.530** | **-0.552** | **-0.462** | -0.415 | -0.401 | -0.447 | **-0.394** | **-0.315** |
+
+The shared scorer is one small network with about 5 000 parameters, trained on circuits
+of 3 to 11 qubits. It is better than the best classical method at every size from 3 to 12
+qubits (p < 1e-4) and level with it at 13 qubits. Circuits of 12 and 13 qubits were never
+used in its training. Results on circuits of up to 112 qubits are in
+[Large circuits](#large-circuits-11-to-112-qubits).
 
 ## Team
 
@@ -31,50 +51,60 @@ Mentor: Yuriy Pryyma.
 | Kateryna Suchok | [fro-og](https://github.com/fro-og) | Circuit and data generation, noise simulation, preprocessing, EDA |
 | Roman Prokhorov | [MunenNoKage](https://github.com/MunenNoKage) | Models, action space, training, baselines, evaluation |
 
-## Approach
+## How it works
 
 ```text
-shots of a circuit -> shot counts -> model -> P(action | bitstring) for every measured bitstring
-every shot moved by its action -> corrected distribution -> KL loss against P_target
+noisy shots of a circuit -> count every bitstring -> model -> probability of every action
+                                                              for every measured bitstring
+shots moved by these probabilities -> corrected distribution -> compared with the ideal one
 ```
 
-- **Actions.** An action XORs a mask into the shot: keep it, flip one bit or flip two
-  bits (radius 2: 16 actions for 5 qubits, 67 for 11).
-- **Inputs.** A single shot cannot tell whether it is noise. The model therefore sees,
-  for every bitstring, how often its neighbours x ^ m were measured compared with x
-  itself (local counts), and three numbers on how spread the shots of the circuit are.
-- **Circuit context.** The transpiled circuit is decoded into the errors that can hit
-  every measured bit: the gate infidelity of its qubit (the sum of -log(1 - error)
-  over every gate on it, so a qubit that few gates touched is unlikely to be wrong) and
-  the calibrated readout errors of that qubit in both directions. All inputs grow with
-  the number of qubits n, never with 2^n.
-- **Models.** An MLP on the bits, the local counts, the context and the circuit
-  context, trained for one number of qubits; and a shared scorer, one small network
-  that scores every action from features that do not name a qubit (for example the
-  gate infidelity of the flipped bits and the readout error the flip would undo), so
-  one model is trained on circuits of every size and also corrects larger ones.
-- **Training.** The action probabilities move the probability of every bitstring to
-  its neighbours, which gives a predicted distribution. The loss compares it with the
-  ideal distribution P_target of the circuit. Matching pairs of clean and noisy shots are
-  not needed, because a single noisy shot has no single correct answer.
+1. The shots of one circuit are counted: how many times every bitstring was measured.
+2. For every measured bitstring the model considers a fixed set of actions: keep it,
+   flip one bit, or flip two bits. That is 16 actions for 5 qubits and 67 for 11.
+3. A single shot cannot show that it is wrong, but its neighbours can. If `01101` was
+   measured 3 times and `01100`, one flip away, 300 times, then `01101` is probably a
+   noisy `01100`. So for every action the model gets the count of the bitstring it leads
+   to, compared with the count of the original bitstring. It also gets three numbers that
+   describe how spread out the shots of the circuit are.
+4. The model also knows the device. From the transpiled circuit and the device
+   calibration it gets, for every measured bit, how much gate noise its qubit received
+   and how often that qubit is read wrong, separately for a 0 read as 1 and a 1 read as 0.
+   All inputs grow with the number of qubits n, never with 2^n.
+5. The output is a probability for every action of every measured bitstring. Every
+   bitstring passes its probability on to its neighbours in these proportions, which
+   gives the corrected distribution.
+6. In training, the corrected distribution is compared with the ideal distribution of
+   the circuit, known from the simulation, using the KL divergence, a standard distance
+   between distributions. No pairs of clean and noisy shots are needed.
+
+There are two models:
+
+- The MLP is a standard fully connected network. It sees the bits of the bitstring, so it
+  can learn something about individual qubits, but its input size depends on n, so one
+  MLP is trained for every number of qubits.
+- The shared scorer is one small network that gives a score to every pair of a bitstring
+  and an action. Its features never refer to a particular qubit: for example, the gate
+  noise of the flipped bits and the readout error the flip would undo. So one model is
+  trained on circuits of all sizes at once and can also correct sizes it has never seen.
 
 ## Data
 
-Dataset v5, simulated with Qiskit Aer by
-[`data2/fixed_data_generation.py`](data2/fixed_data_generation.py); the description,
-file layout and the changes from v4 are in [`data2/description.md`](data2/description.md),
+Dataset v5 is simulated with Qiskit Aer by
+[`data2/fixed_data_generation.py`](data2/fixed_data_generation.py). The file layout and
+the changes from earlier versions are in [`data2/description.md`](data2/description.md),
 the commands in the `data` target of the [`Makefile`](Makefile).
 
-- Noise of a real IBM device: `AerSimulator.from_backend(FakeSherbrooke)` with the
-  density matrix method, from a calibration snapshot with per-qubit T1 and T2, gate
-  errors and asymmetric readout errors.
-- Circuits on nested connected subsets of the device. Five families: QAOA, phase
-  estimation (up to 6 qubits), hidden linear function, Bernstein-Vazirani and IQP. A
-  circuit is a stack of 1 to 6 random circuits of one family, transpiled to the device.
-- 45 * 2^n shots per circuit, about 45 for every possible bitstring: 360 at 3 qubits,
-  92 160 at 11, 368 640 at 13. P_target from the exact statevector.
-- Stored with every circuit: the gates of the transpiled circuit on every qubit and
-  pair of qubits, the device qubit measured into every bit, and the calibration.
+- Noise of a real IBM device, FakeSherbrooke, simulated with density matrices. Every qubit
+  has its own relaxation times, gate errors and readout errors, and the readout errors
+  differ for 0 and 1.
+- Circuits of five families: QAOA, phase estimation (up to 6 qubits), hidden linear
+  function (HLF), Bernstein-Vazirani (BV) and IQP. One circuit is a stack of 1 to 6
+  random circuits of the same family, transpiled to connected qubits of the device.
+- 45 shots per possible bitstring: 360 shots at 3 qubits, 92 160 at 11, 368 640 at 13.
+  The ideal distribution comes from the exact statevector.
+- Every circuit also stores the gates applied to every qubit and pair of qubits, the
+  device qubit behind every measured bit, and the device calibration.
 
 | Qubits | Training | Validation | Test |
 |---|---|---|---|
@@ -83,57 +113,51 @@ the commands in the `data` target of the [`Makefile`](Makefile).
 | 12 | 160 | 80 | 80 |
 | 13 | 60 | 40 | 40 |
 
-The models are trained on 3 to 11 qubits. The 12 and 13 qubit circuits are only
-evaluated; their training circuits are used to fit the baseline parameters. The files
-take 1.7 GB and are not in git. Dataset v4 (92 160 shots for every size, QFT instead of
-QAOA, random layers after every circuit) and its results are in
-[`results/v4/`](results/v4/); the 5-qubit dataset of the midterm is in
-[`data/`](data/README.md).
+The models are trained on 3 to 11 qubits. Circuits of 12 and 13 qubits are only
+evaluated; their training circuits are used to fit the classical methods. The files take
+1.7 GB and are not in git.
 
-## Evaluation
+The model settings were chosen on an earlier dataset, v4, with 92 160 shots at every size
+and QFT instead of QAOA. Its results are in [`results/v4/`](results/v4/).
 
-| Method | Kind |
+## How results are measured
+
+Every correction is compared with the ideal distribution of the circuit.
+
+- The L1 distance between two distributions is the sum of the absolute differences of
+  their probabilities: 0 for identical distributions, 2 for distributions with nothing in
+  common.
+- The L1 relative change is (L1 after correction - L1 before) / L1 before. A value of
+  -0.4 means the correction removed 40% of the error; a positive value means it made the
+  distribution worse. Tables report the median over the circuits.
+- Also reported: the KL divergence, the share of circuits the correction improved, and
+  the mean number of flipped bits per shot.
+
+To check that a difference is not luck, a model and the best classical method are
+compared on the same circuits. We report the median of the per-circuit differences with a
+95% bootstrap interval, the share of circuits where the model is better, and the p-value
+of the Wilcoxon signed-rank test. A small p-value means the difference is unlikely to be
+chance. Learned models are trained with 5 seeds, and their results are averaged over the
+seeds.
+
+Classical methods used for comparison:
+
+| Method | What it does |
 |---|---|
 | No correction | The noisy distribution itself |
-| Oracle | Shots drawn from P_target: the best any correction with this many shots can do |
-| Thresholding | Removes very small probabilities [1] |
-| Repolarizer | Inverts uniform depolarising noise, rate fitted on the training circuits [1] |
-| Readout inversion | Inverts the calibrated readout errors of every measured qubit, in both directions [1] |
-| MIX | Readout inversion, then the repolarizer [1]. The rate is fitted on the training circuits, computed from the gates of every circuit and their calibrated errors (physical rate), or that physical rate scaled by a factor fitted on the training circuits |
-| Linear map | Least-squares 2^n x 2^n inverse of the noise, learned from the training circuits |
-| HAMMER | Raises the probability of measured bitstrings whose Hamming neighbours were also measured often; no fitting, no calibration [4] |
-| MLP, shared scorer | Learned, per-bitstring corrections |
-| Per-qubit flip model | Learned, the same action probabilities for every shot; a control of the midterm (0.001), not in the current evaluation |
-
-Metrics, computed against P_target:
-
-- L1 distance and KL divergence;
-- **L1 relative change** (main metric): change of the L1 distance as a fraction of the
-  noisy L1 distance; negative means the correction helped. Reported as the median and
-  the interquartile range over circuits;
-- share of circuits the correction improved;
-- mean number of flipped bits per shot.
-
-Uncertainty: a 95% bootstrap interval of every median (circuits resampled; for the
-learned models the median is averaged over the seeds), and a paired comparison of
-every learned model with the best baseline of each size on the same circuits: the
-median of the per-circuit differences with its bootstrap interval, the share of circuits
-where the model is better, and the p-value of the Wilcoxon signed-rank test.
+| Oracle | Shots drawn from the ideal distribution: what a noiseless device with the same number of shots would give |
+| Thresholding | Sets very small probabilities to zero [1] |
+| Readout inversion | Undoes the known readout errors of every qubit [1] |
+| Repolarizer | Treats part of the noise as a uniform background and removes it; the size of that part is fitted on training circuits [1] |
+| MIX | Readout inversion, then the repolarizer [1]. Three versions: the rate is fitted on training circuits, computed from the gates of each circuit and their known errors (physical rate), or the physical rate scaled by one fitted factor |
+| Linear map | A 2^n x 2^n matrix from noisy to ideal distributions, fitted on training circuits; it needs at least 2^n training circuits, so it stops at 9 qubits |
+| HAMMER | Moves probability to bitstrings with many frequently measured neighbours [4] |
 
 ## Results
 
-Validation circuits of dataset v5 (see Data). The learned models are the mean over 5
-training seeds; every model and setting was chosen on dataset v4 before v5 was
-generated. Both models are trained on 3 to 11 qubits: the MLP once per number of qubits,
-the shared scorer once for all of them. At 12 and 13 qubits the shared scorer corrects
-circuits larger than any it was trained on.
+### Validation circuits
 
-The corrections are expected ones: every bitstring moves its probability to its
-neighbours with the action probabilities, which gives a distribution, like the output of
-every baseline. With 360 shots at 3 qubits, drawing one action for every shot would add
-sampling noise of its own (see the ablations).
-
-Median L1 relative change (lower is better; 0 is no change, -1 a perfect correction):
+Median L1 relative change. Lower is better, and the best method of every size is in bold.
 
 | Method | 3 | 5 | 6 | 8 | 9 | 11 | 12 | 13 |
 |---|---|---|---|---|---|---|---|---|
@@ -149,43 +173,37 @@ Median L1 relative change (lower is better; 0 is no change, -1 a perfect correct
 | Shared scorer | **-0.512** | **-0.569** | **-0.555** | -0.399 | -0.441 | -0.441 | **-0.416** | **-0.347** |
 | Oracle | -0.486 | -0.738 | -0.809 | -0.789 | -0.814 | -0.845 | -0.886 | -0.881 |
 
-Standard deviation of the median over seeds: at most 0.013, and 0.022 and 0.026 for the
-shared scorer at 6 and 13 qubits. All numbers, per circuit family too:
-[`results/metrics_validation.json`](results/metrics_validation.json), figures:
+The median varies over seeds by at most 0.013 (0.022 and 0.026 for the shared scorer at 6
+and 13 qubits). All numbers, also per circuit family, are in
+[`results/metrics_validation.json`](results/metrics_validation.json), and the figures in
 [`results/figures/`](results/figures/).
 
 ![Median L1 relative change by number of qubits](results/figures/l1_relative_change_by_qubits_validation.png)
 
-- Both learned models beat every baseline at every size. The median paired difference
-  of the shared scorer with the best baseline of each size is -0.14 to -0.23 at 3 to 9
-  qubits and -0.42 at 11 (p < 1e-14), and the scorer is better on 74 to 91% of the
-  circuits. At 12 qubits, which it never saw, it is ahead of HAMMER by -0.115 (p < 1e-5,
-  74%); at 13 qubits by -0.087, but with 40 circuits this is not significant (95%
-  interval [-0.137, 0.031], p = 0.10).
-- The margin is much larger than on dataset v4 (+0.01 to -0.12 there): with about 45
-  shots for every bitstring the noisy distribution is itself a rough estimate, and the
-  baselines invert the noise on top of its sampling error, while the models were trained
-  on circuits with the same number of shots.
-- At 3 qubits the scorer is better than the oracle (-0.512 against -0.486). The oracle
-  is 360 shots drawn from P_target and carries their sampling error; the expected
-  correction is a smooth distribution and does not.
-- One shared scorer for every size beats an MLP trained for each size at 3 to 6 qubits
-  and is level with it at 11; at 8 and 9 qubits the MLP is ahead (-0.442 against
-  -0.399, -0.461 against -0.441).
-- The scorer improves 88% of the circuits at 3 qubits and 95 to 99% from 5 qubits on;
-  MIX with the physical rate improves 85 to 96%.
-- By family, the gain is largest on hidden linear function and Bernstein-Vazirani
-  circuits up to 9 qubits (-0.86 to -0.90 against -0.78 to -0.82 on Bernstein-Vazirani
-  at 6 to 9) and on IQP from 9 qubits on (-0.33 against -0.14 at 11). Bernstein-Vazirani has a
-  single correct output, and from 11 qubits on HAMMER, which sharpens the distribution
-  toward the most supported bitstring, is better there (-0.881 against -0.788 at 11,
-  -0.887 against -0.713 at 13). On hidden linear function circuits MIX is better at 12
-  and 13 qubits.
+- Both learned models are better than every classical method at every size they were
+  trained for. Compared with the best classical method on the same circuits, the shared
+  scorer gains 0.14 to 0.23 at 3 to 9 qubits and 0.42 at 11 (p < 1e-14), and it is better
+  on 74% to 91% of the circuits.
+- At 12 qubits, a size it never saw, the shared scorer is ahead of HAMMER by 0.115
+  (p < 1e-5). At 13 qubits it is ahead by 0.087, but with 40 circuits this is not
+  significant (p = 0.10).
+- At 3 qubits the shared scorer is even better than the oracle (-0.512 against -0.486).
+  The oracle consists of only 360 shots and keeps their random sampling error, while the
+  corrected distribution partly smooths it out.
+- The shared scorer, one model for all sizes, beats the MLPs at 3 to 6 qubits and is level
+  at 11. At 8 and 9 qubits the MLP is ahead (-0.442 against -0.399, -0.461 against
+  -0.441).
+- The shared scorer improves 88% of the circuits at 3 qubits and 95% to 99% from 5 qubits
+  on. MIX with the physical rate improves 85% to 96%.
+- Bernstein-Vazirani and HLF circuits, which have few correct outputs, gain the most up
+  to 8 qubits. From 11 qubits on, HAMMER is better on Bernstein-Vazirani (-0.881 against
+  -0.788 at 11), and MIX is better on HLF at 12 and 13 qubits. On IQP the shared scorer
+  is far ahead from 9 qubits on (-0.33 against -0.14 at 11).
 
 ### Test circuits
 
-The test circuits were evaluated once, after every choice above, with the same models
-and settings ([`results/metrics_test.json`](results/metrics_test.json)):
+The test circuits were evaluated once, after all choices were made, with the same models
+and settings ([`results/metrics_test.json`](results/metrics_test.json)).
 
 | Method | 3 | 5 | 6 | 8 | 9 | 11 | 12 | 13 |
 |---|---|---|---|---|---|---|---|---|
@@ -203,195 +221,170 @@ and settings ([`results/metrics_test.json`](results/metrics_test.json)):
 
 ![Median L1 relative change by number of qubits, test circuits](results/figures/l1_relative_change_by_qubits_test.png)
 
-- The test confirms the validation results. The shared scorer beats the best baseline of
-  every size from 3 to 12 qubits: median paired difference -0.13 to -0.30 at 3 to 9
-  qubits, -0.39 at 11 and -0.12 at 12 (p < 1e-4), better on 72 to 93% of the circuits.
-  At 13 qubits it is level with HAMMER (-0.012, 95% interval [-0.092, 0.069], p = 0.25).
-- 95% interval of the scorer's median at 3 qubits: [-0.613, -0.458], against
-  [-0.373, -0.269] for MIX with the fitted physical rate.
-- The MLP is ahead of the shared scorer at 8 to 11 qubits (by 0.03 to 0.04) and behind
-  it at 3 to 6, as on the validation circuits.
-- The scorer improves 89 to 99% of the circuits at every size; the standard deviation of
-  its median over seeds is at most 0.012, and 0.044 at 13 qubits.
-- By family, the pattern is the same as on validation: HAMMER is better on
-  Bernstein-Vazirani from 11 qubits on (-0.888 against -0.786 at 11), MIX and the
-  repolarizer on hidden linear function circuits at 12 and 13 qubits, and on QAOA the
-  scorer is behind MIX at 3 to 6 qubits (-0.20 against -0.23 at 3) and ahead at 8 to 12.
+- The test confirms the validation results. Compared with the best classical method on
+  the same circuits, the shared scorer gains 0.13 to 0.30 at 3 to 9 qubits, 0.39 at 11 and
+  0.12 at 12 (p < 1e-4), and it is better on 72% to 92% of the circuits. At 13 qubits it
+  is level with HAMMER (difference 0.012, p = 0.25).
+- As on validation, the MLP is ahead of the shared scorer at 8 to 11 qubits (by 0.03 to
+  0.04) and behind it at 3 to 6.
+- The shared scorer improves 89% to 99% of the circuits at every size.
 
-### Clifford circuits on 11 to 112 qubits
+### Large circuits: 11 to 112 qubits
 
-A density matrix of 14 qubits no longer fits in memory, so larger circuits come from
-[`data2/clifford_generation.py`](data2/clifford_generation.py): Bernstein-Vazirani,
-hidden shift and GHZ circuits on 11 to 112 qubits of the same device, under the device
-noise twirled into Pauli noise (TV 0.01 from the full noise at 8 qubits), sampled with
-Pauli frames; see [`data2/description.md`](data2/description.md), section 15. Their
-ideal output has one or two bitstrings. 20 circuits per family and size, 92 160 shots.
-112 is the largest subset of the device without broken qubits: the remaining 15 have
-readout errors of 0.25 to 1 and couplings with error 1.
+A density matrix of 14 qubits no longer fits in memory. Larger circuits are therefore
+Clifford circuits, which can be simulated at any size:
+Bernstein-Vazirani, hidden shift and GHZ circuits on 11 to 112 qubits of the same device,
+generated by [`data2/clifford_generation.py`](data2/clifford_generation.py). The device
+noise is approximated by Pauli noise, which at 8 qubits differs from the full noise by a
+total variation distance of 0.01 (details in
+[`data2/description.md`](data2/description.md), section 15). These circuits have one or
+two correct outputs. There are 20 circuits per family and size, with 92 160 shots each.
+112 qubits is the largest part of the device without broken qubits.
 
-The shared scorer is the one above, trained on 3 to 11 qubits of dataset v5, without
-retraining. [`dequbit.sparse`](src/dequbit/sparse.py) corrects only the measured
-bitstrings, so nothing of size 2**n is built. Repolarizer and MIX subtract rate / 2**n
-from every bitstring, which changes nothing at these sizes, and readout inversion
-spreads every shot over 2**n bitstrings, so HAMMER, applied once or twice, is the
-baseline. "Scorer, then HAMMER" applies HAMMER to the shots the scorer corrected, one
-action drawn for every shot.
+The shared scorer is the same model as above, without retraining. It corrects only the
+measured bitstrings ([`dequbit.sparse`](src/dequbit/sparse.py)). The repolarizer and MIX
+change almost nothing at these sizes, and readout inversion would need 2^n numbers, so
+HAMMER, applied once or twice, is the classical method here. "Scorer, then HAMMER" applies
+HAMMER to the shots corrected by the shared scorer.
 
-Median L1 relative change and mean probability of the ideal outputs (validation
-circuits, 5 seeds; [`results/metrics_clifford_validation.json`](results/metrics_clifford_validation.json);
-the oracle reaches -0.995 to -0.999). The last column is the median paired difference of
-the scorer then HAMMER with the best baseline, HAMMER twice from 16 qubits on and HAMMER
-once at 11 and 13.
+Validation circuits, median L1 relative change
+([`results/metrics_clifford_validation.json`](results/metrics_clifford_validation.json)).
+"Correct before" is the share of noisy shots that are correct. The last column compares
+"scorer, then HAMMER" with the best HAMMER variant on the same circuits; negative means
+the combination is better.
 
-| Qubits | P noisy | HAMMER | HAMMER twice | Shared scorer | Scorer, then HAMMER | P HAMMER twice | P scorer, then HAMMER | Paired difference |
-|---|---|---|---|---|---|---|---|---|
-| 11 | 0.750 | **-0.902** | -0.783 | -0.890 | -0.897 | 1.000 | 0.999 | -0.002 (p = 0.61) |
-| 13 | 0.713 | -0.922 | -0.843 | -0.852 | **-0.924** | 1.000 | 0.998 | -0.006 (p = 0.005) |
-| 16 | 0.628 | -0.942 | -0.983 | -0.845 | **-0.994** | 1.000 | 0.998 | -0.008 (p < 1e-5) |
-| 20 | 0.505 | -0.935 | -0.987 | -0.821 | **-0.992** | 1.000 | 0.997 | -0.004 (p < 1e-3) |
-| 24 | 0.446 | -0.937 | -0.982 | -0.783 | **-0.991** | 1.000 | 0.995 | -0.007 (p < 1e-3) |
-| 32 | 0.327 | -0.930 | -0.987 | -0.753 | **-0.994** | 1.000 | 0.986 | +0.002 (p = 0.32) |
-| 40 | 0.220 | -0.892 | -0.987 | -0.640 | **-0.992** | 1.000 | 0.982 | +0.006 (p = 0.09) |
-| 48 | 0.179 | -0.890 | **-0.991** | -0.596 | **-0.991** | 0.999 | 0.970 | +0.008 (p < 1e-5) |
-| 56 | 0.124 | -0.855 | **-0.989** | -0.456 | -0.985 | 0.999 | 0.965 | +0.014 (p < 1e-5) |
-| 63 | 0.091 | -0.833 | -0.952 | -0.404 | **-0.976** | 0.998 | 0.962 | -0.006 (p = 0.89) |
-| 80 | 0.041 | -0.704 | **-0.987** | -0.207 | -0.962 | 0.990 | 0.933 | +0.035 (p < 1e-7) |
-| 100 | 0.017 | -0.385 | **-0.976** | -0.056 | -0.918 | 0.980 | 0.931 | +0.064 (p < 1e-7) |
-| 112 | 0.009 | -0.287 | **-0.950** | -0.018 | -0.885 | 0.952 | 0.878 | +0.064 (p < 1e-8) |
+| Qubits | Correct before | HAMMER | HAMMER twice | Shared scorer | Scorer, then HAMMER | Difference |
+|---|---|---|---|---|---|---|
+| 11 | 0.750 | **-0.902** | -0.783 | -0.890 | -0.897 | -0.002 (p = 0.61) |
+| 13 | 0.713 | -0.922 | -0.843 | -0.852 | **-0.924** | -0.006 (p = 0.005) |
+| 16 | 0.628 | -0.942 | -0.983 | -0.845 | **-0.994** | -0.008 (p < 1e-5) |
+| 20 | 0.505 | -0.935 | -0.987 | -0.821 | **-0.992** | -0.004 (p < 1e-3) |
+| 24 | 0.446 | -0.937 | -0.982 | -0.783 | **-0.991** | -0.007 (p < 1e-3) |
+| 32 | 0.327 | -0.930 | -0.987 | -0.753 | **-0.994** | +0.002 (p = 0.32) |
+| 40 | 0.220 | -0.892 | -0.987 | -0.640 | **-0.992** | +0.006 (p = 0.09) |
+| 48 | 0.179 | -0.890 | **-0.991** | -0.596 | **-0.991** | +0.008 (p < 1e-5) |
+| 56 | 0.124 | -0.855 | **-0.989** | -0.456 | -0.985 | +0.014 (p < 1e-5) |
+| 63 | 0.091 | -0.833 | -0.952 | -0.404 | **-0.976** | -0.006 (p = 0.89) |
+| 80 | 0.041 | -0.704 | **-0.987** | -0.207 | -0.962 | +0.035 (p < 1e-7) |
+| 100 | 0.017 | -0.385 | **-0.976** | -0.056 | -0.918 | +0.064 (p < 1e-7) |
+| 112 | 0.009 | -0.287 | **-0.950** | -0.018 | -0.885 | +0.064 (p < 1e-8) |
 
 ![Probability of the ideal outputs of the Clifford circuits by number of qubits](results/figures/support_probability_clifford_validation.png)
 
-- On circuits with one or two correct outputs HAMMER is the stronger tool. One pass of
-  it beats the shared scorer alone at every size, and a second pass sharpens the
-  distribution further: at 112 qubits, where 0.9% of the noisy shots are correct, HAMMER
-  twice puts 95% of the probability on the ideal outputs.
-- The scorer followed by HAMMER beats one pass of HAMMER from 13 qubits on, and stays
-  within 0.015 of HAMMER twice up to 63 qubits: slightly ahead at 16 to 24 qubits,
-  slightly behind at 48 and 56 (paired -0.008 to +0.014).
-  From 80 qubits on HAMMER twice is better by 0.04 to 0.06: two sharpening passes reach
-  farther than the scorer's two flips.
-- Alone, the scorer improves every size but can only undo up to two flips, while at 63
-  qubits most shots are farther from the correct answer. From 48 qubits on it moves
-  almost all the probability that lies within two flips of the ideal outputs (0.413 at
-  63 qubits), so a larger radius, not a better model, is what could still help there.
-- Repeated sharpening only suits a single correct answer. At 11 and 13 qubits, where
-  hidden shift and Bernstein-Vazirani circuits have two ideal outputs, HAMMER twice is
-  worse than once (-0.783 against -0.902 at 11), and on the spread distributions of the
-  main dataset one pass of HAMMER already does harm at 3 qubits (+1.08). The shared
-  scorer is the only method here that helps on both kinds of circuits.
-- Per family at 112 qubits (HAMMER twice / scorer then HAMMER): Bernstein-Vazirani
-  -0.837 / -0.701, hidden shift -0.955 / -0.867, GHZ -0.979 / -0.974.
-- The Clifford test circuits, evaluated once
-  ([`results/metrics_clifford_test.json`](results/metrics_clifford_test.json)), give the
-  same picture within 0.01 at every size. At 16 / 32 / 63 / 80 / 112 qubits HAMMER twice
-  reaches -0.981 / -0.988 / -0.955 / -0.982 / -0.947, the scorer then HAMMER -0.989 /
-  -0.993 / -0.978 / -0.962 / -0.889 and the scorer alone -0.844 / -0.744 / -0.406 /
-  -0.206 / -0.018.
+- HAMMER is built for circuits with one or two correct outputs and is the stronger method
+  here. Applied twice, it puts 95% of the probability on the correct outputs at 112
+  qubits, where less than 1% of the noisy shots are correct.
+- The shared scorer alone improves every size, but less and less: it can undo at most two
+  flips per shot, and at 63 qubits most wrong shots are further away.
+- Scorer, then HAMMER stays within 0.015 of HAMMER twice up to 63 qubits. From 80 qubits
+  on, HAMMER twice is better by 0.04 to 0.06.
+- Applying HAMMER twice only suits a single correct answer. It is worse than one pass at
+  11 and 13 qubits, where some circuits have two correct outputs, and on the spread
+  outputs of dataset v5 even one pass of HAMMER makes 3-qubit circuits much worse (+1.08).
+  The shared scorer helps on both kinds of circuits.
+- The Clifford test circuits
+  ([`results/metrics_clifford_test.json`](results/metrics_clifford_test.json)) give the
+  same results within 0.01 at every size.
 
 ### Ablations
 
-Every ablation is a variant of `ablation.variants` in the config, run with
-`python -m dequbit ablate NAME`; metrics and figures are in
-[`results/ablations/`](results/ablations/). Validation circuits, expected corrections;
-variants that train their own models use seeds 0 to 2 (0 and 1 for the circuit
-families), compared with the main models (5 seeds; the main scorer over the same seeds
-differs by at most 0.012).
+Each ablation changes one thing and repeats the evaluation on the validation circuits. It
+is defined in `ablation.variants` in the config and run with
+`python -m dequbit ablate NAME`. Results are in [`results/ablations/`](results/ablations/).
+Variants that train new models use seeds 0 to 2 (0 and 1 for the circuit families).
 
-**Circuit context** (`no_circuit_context`):
+#### Device information (`no_circuit_context`)
 
-| Variant | 3 | 5 | 6 | 8 | 9 | 11 | 12 | 13 |
+| Model | 3 | 5 | 6 | 8 | 9 | 11 | 12 | 13 |
 |---|---|---|---|---|---|---|---|---|
-| Shared scorer without circuit context | -0.441 | -0.530 | -0.414 | -0.368 | -0.414 | -0.396 | -0.406 | -0.355 |
+| Shared scorer without device information | -0.441 | -0.530 | -0.414 | -0.368 | -0.414 | -0.396 | -0.406 | -0.355 |
 | Shared scorer | -0.512 | -0.569 | -0.555 | -0.399 | -0.441 | -0.441 | -0.416 | -0.347 |
-| MLP without circuit context | -0.311 | -0.449 | -0.381 | -0.430 | -0.452 | -0.422 | | |
+| MLP without device information | -0.311 | -0.449 | -0.381 | -0.430 | -0.452 | -0.422 | | |
 | MLP | -0.350 | -0.478 | -0.533 | -0.442 | -0.461 | -0.443 | | |
 
-The decoded circuit improves both models at every trained size: the shared scorer by
-0.03 to 0.14 and the MLP by 0.01 to 0.15. It helps most on circuits with spread outputs
-(phase estimation, IQP and QAOA: 0.17, 0.11 and 0.05 at 6 qubits) and not at all on
-Bernstein-Vazirani, whose single correct output the counts alone already show. Unlike on
-dataset v4, both models beat every baseline even without it (paired p < 1e-3 at 3 to 12
-qubits): with few shots, what the models learn from the counts matters more than the
-calibration.
+The gate and readout errors of every bit improve the shared scorer by 0.03 to 0.14 and
+the MLP by 0.01 to 0.15 at the trained sizes. They help most on circuits with spread
+outputs (phase estimation, IQP and QAOA) and do not help on Bernstein-Vazirani. Even
+without them, both models beat every classical method (p < 1e-3 at 3 to 12 qubits).
 
-**Sizes seen in training** (`trained_on_3_to_8_qubits`):
+#### Sizes used in training (`trained_on_3_to_8_qubits`)
 
 | Shared scorer trained on | 3 | 5 | 6 | 8 | 9 | 11 | 12 | 13 |
 |---|---|---|---|---|---|---|---|---|
 | 3 to 8 qubits | -0.523 | -0.575 | -0.560 | -0.419 | -0.349 | -0.304 | -0.293 | -0.236 |
 | 3 to 11 qubits | -0.512 | -0.569 | -0.555 | -0.399 | -0.441 | -0.441 | -0.416 | -0.347 |
-| Best baseline | -0.264 | -0.432 | -0.370 | -0.314 | -0.329 | -0.287 | -0.284 | -0.214 |
+| Best classical method | -0.264 | -0.432 | -0.370 | -0.314 | -0.329 | -0.287 | -0.284 | -0.214 |
 
-Trained on fewer sizes, the scorer is slightly better on those sizes and still beats
-every baseline at 9 and 11 qubits (paired -0.19 and -0.36, p < 1e-10), but loses much of
-its margin there, and at 12 and 13 qubits it is no better than HAMMER (paired +0.06). Training on the
-largest affordable circuits is what carries it to unseen sizes.
+Trained on 3 to 8 qubits only, the shared scorer is slightly better on those sizes. It
+still beats every classical method at 9 and 11 qubits (p < 1e-10), but with a much smaller
+margin, and at 12 and 13 qubits it is no better than HAMMER. To correct large circuits
+well, it has to be trained on the largest circuits available.
 
-**Neighbourhood counts** (`with_neighbourhood`): `use_neighbourhood` adds two inputs to
-every pair of a bitstring and an action: how densely the bitstrings 1 and 2 flips away
-from the destination were measured, relative to those of the bitstring itself. This is
-the observation behind HAMMER, as an input the model can weigh.
+#### Neighbourhood counts (`with_neighbourhood`)
+
+This variant adds two inputs for every pair of a bitstring and an action: how often the
+bitstrings one and two flips away from the destination were measured, compared with the
+neighbours of the original bitstring. HAMMER is based on the same idea.
 
 | Shared scorer | 3 | 5 | 6 | 8 | 9 | 11 | 12 | 13 |
 |---|---|---|---|---|---|---|---|---|
 | Without neighbourhood counts | -0.512 | -0.569 | -0.555 | -0.399 | -0.441 | -0.441 | -0.416 | -0.347 |
 | With neighbourhood counts | -0.516 | -0.560 | -0.571 | -0.409 | -0.460 | -0.478 | -0.482 | -0.430 |
 
-The neighbourhood counts change nothing beyond the seed spread up to 8 qubits and add
-0.02 to 0.08 from 9 on,
-most at the unseen sizes 12 and 13, where the scorer then beats HAMMER by -0.18 and -0.14
-(p < 0.01). They are not the main model because the sparse corrections of the Clifford
-circuits below would need every neighbour of every destination.
+Up to 8 qubits the difference is within the seed variation. From 9 qubits on it adds 0.02
+to 0.08, most at 12 and 13 qubits, where the scorer then beats HAMMER by 0.18 and 0.14
+(p < 0.01). It is not part of the main model because the corrections of the large
+Clifford circuits cannot compute these counts.
 
-**Unseen circuit families** (`without_qaoa`, `without_hlf`, `without_bv`,
-`without_iqp`): the shared scorer trained without one family, evaluated on the circuits
-of that family only, against the scorer trained on all families and the best baseline
-on that family.
+#### Circuit families not seen in training (`without_qaoa`, `without_hlf`, `without_bv`, `without_iqp`)
+
+The shared scorer is trained without one family and evaluated on that family only.
 
 | Family | Shared scorer | 3 | 5 | 6 | 8 | 9 | 11 | 12 | 13 |
 |---|---|---|---|---|---|---|---|---|---|
 | QAOA | without QAOA | -0.026 | -0.130 | -0.211 | +0.049 | +0.035 | -0.005 | +0.022 | +0.112 |
 | | all families | -0.067 | -0.220 | -0.306 | -0.277 | -0.307 | -0.371 | -0.355 | -0.273 |
-| | best baseline | -0.123 | -0.294 | -0.313 | -0.232 | -0.209 | -0.220 | -0.200 | -0.191 |
+| | best classical method | -0.123 | -0.294 | -0.313 | -0.232 | -0.209 | -0.220 | -0.200 | -0.191 |
 | HLF | without HLF | -0.636 | -0.582 | -0.661 | -0.471 | -0.404 | -0.380 | -0.335 | -0.185 |
 | | all families | -0.728 | -0.795 | -0.811 | -0.703 | -0.566 | -0.582 | -0.474 | -0.198 |
-| | best baseline | -0.464 | -0.711 | -0.606 | -0.591 | -0.548 | -0.525 | -0.571 | -0.361 |
+| | best classical method | -0.464 | -0.711 | -0.606 | -0.591 | -0.548 | -0.525 | -0.571 | -0.361 |
 | BV | without BV | -0.609 | -0.841 | -0.843 | -0.869 | -0.816 | -0.750 | -0.680 | -0.652 |
 | | all families | -0.761 | -0.886 | -0.903 | -0.904 | -0.864 | -0.788 | -0.740 | -0.713 |
-| | best baseline | -0.313 | -0.815 | -0.797 | -0.784 | -0.815 | -0.881 | -0.901 | -0.887 |
+| | best classical method | -0.313 | -0.815 | -0.797 | -0.784 | -0.815 | -0.881 | -0.901 | -0.887 |
 | IQP | without IQP | -0.306 | -0.239 | -0.237 | -0.212 | -0.197 | -0.217 | -0.254 | -0.263 |
 | | all families | -0.469 | -0.302 | -0.316 | -0.297 | -0.311 | -0.325 | -0.310 | -0.341 |
-| | best baseline | -0.263 | -0.299 | -0.290 | -0.241 | -0.147 | -0.137 | -0.116 | -0.165 |
+| | best classical method | -0.263 | -0.299 | -0.290 | -0.241 | -0.147 | -0.137 | -0.116 | -0.165 |
 
-A family missing from training costs the scorer 0.04 to 0.39 on that family. Without
-QAOA it does not correct QAOA circuits at all, and from 8 qubits on it does slight harm.
-Unseen Bernstein-Vazirani circuits are still corrected better than by the best baseline
-up to 8 qubits, unseen IQP circuits at 3 qubits and from 9 qubits on. What the scorer learns is partly specific to the
-families it was trained on, so the training set should cover the families it will
-correct.
+A family left out of training costs the shared scorer 0.04 to 0.39 on that family. QAOA
+circuits are not corrected at all when QAOA was left out, and from 8 qubits on they get
+slightly worse. Unseen Bernstein-Vazirani circuits are still corrected better than by any
+classical method up to 8 qubits. The training data should include the circuit families
+the model will be used on.
 
-**Sampled and most probable corrections** (`sampled_inference`): one action drawn for
-every shot, as a correction of the shots themselves, instead of the expected
-distribution. The main models are not retrained.
+#### Sampled and most probable actions (`sampled_inference`)
+
+The main results use the expected correction: every bitstring passes its probability to
+its neighbours in proportion to the action probabilities. Here one action is drawn for
+every shot instead, or every shot gets the most probable action of its bitstring. The
+models are not retrained.
 
 | Shared scorer | 3 | 5 | 6 | 8 | 9 | 11 | 12 | 13 |
 |---|---|---|---|---|---|---|---|---|
 | Expected | -0.512 | -0.569 | -0.555 | -0.399 | -0.441 | -0.441 | -0.416 | -0.347 |
-| Sampled | -0.293 | -0.527 | -0.415 | -0.337 | -0.415 | -0.415 | -0.390 | -0.329 |
+| One action drawn per shot | -0.293 | -0.527 | -0.415 | -0.337 | -0.415 | -0.415 | -0.390 | -0.329 |
 | Most probable action | -0.109 | -0.270 | -0.142 | +0.047 | -0.175 | -0.204 | -0.146 | -0.008 |
-| Best baseline | -0.264 | -0.432 | -0.370 | -0.314 | -0.329 | -0.287 | -0.284 | -0.214 |
+| Best classical method | -0.264 | -0.432 | -0.370 | -0.314 | -0.329 | -0.287 | -0.284 | -0.214 |
 
-Drawing an action for every shot adds the sampling error of one more draw, which costs
-0.22 at 3 qubits, where there are only 360 shots, 0.04 to 0.14 at 5 to 8 qubits and 0.02
-to 0.03 from 9 qubits on. Sampled corrections still beat every baseline from 5 to 12
-qubits (paired p < 1e-4) and are level with MIX at 3 qubits and with HAMMER at 13
-(p = 0.15 and 0.13). The most probable action for every shot is
-much worse: it moves every shot of a bitstring the same way.
+Drawing an action adds random sampling error. It costs 0.22 at 3 qubits, where there are
+only 360 shots, 0.04 to 0.14 at 5 to 8 qubits and 0.02 to 0.03 from 9 qubits on. Drawn
+actions still beat every classical method from 5 to 12 qubits (p < 1e-4). The most
+probable action is much worse, because it moves all shots of a bitstring the same way.
 
-**Calibration drift** (`calibration_noise_20`, `calibration_noise_50`): every error rate
-of the evaluated circuits is multiplied by a random factor exp(sigma * N(0, 1)) before
-the models and the physical baselines read it, as if the calibration were taken hours
-before the circuits ran. The models are not retrained.
+#### Outdated calibration (`calibration_noise_20`, `calibration_noise_50`)
+
+Every error rate of the evaluated circuits is multiplied by a random factor of about 20%
+or 50% (exp(sigma * N(0, 1)) with sigma 0.2 or 0.5), as if the calibration were measured
+some time before the circuits ran. The models are not retrained.
 
 | Method | sigma | 3 | 5 | 6 | 8 | 9 | 11 | 12 | 13 |
 |---|---|---|---|---|---|---|---|---|---|
@@ -402,40 +395,47 @@ before the circuits ran. The models are not retrained.
 | | 0.2 | -0.257 | -0.427 | -0.375 | -0.316 | -0.327 | -0.284 | -0.233 | -0.177 |
 | | 0.5 | -0.238 | -0.416 | -0.372 | -0.313 | -0.331 | -0.284 | -0.231 | -0.146 |
 
-A drift of about 20% changes the scorer by less than 0.01 up to 12 qubits; a drift of
-50% costs it at most 0.04 there and 0.06 at 13 qubits, and it stays ahead of every
-baseline from 3 to 12 qubits. At 13 qubits it is then level with HAMMER, which reads no
-calibration.
+A 20% error in the calibration changes the shared scorer by less than 0.01 up to 12
+qubits. A 50% error costs at most 0.04 there and 0.06 at 13 qubits, and the scorer still
+beats every classical method from 3 to 12 qubits.
 
-A learning rate of 3e-3, cosine decay, batches of 256 circuits, radius 3, the relative
-loss, a wider network and a wider MLP changed the mean over sizes by less than the seed
-spread (0.008) or made it worse in the hyperparameter search on dataset v4; training for
-30 000 instead of 10 000 steps was the only clear gain. Applying the trained scorer
-twice over-corrects (-0.44 becomes -0.01 at 11 qubits on v4).
+#### Other settings
 
-The results on dataset v4, with the robustness to the number of shots, are in
-[`results/v4/`](results/v4/); the 5-qubit results of the midterm, with the ablations of
-the local counts and the radius, in [`results/experiments.md`](results/experiments.md).
+In the hyperparameter search on dataset v4, a learning rate of 3e-3, cosine decay,
+batches of 256 circuits, radius 3, a relative loss and wider networks all changed the
+result by less than the seed variation (0.008) or made it worse. Training for 30 000
+instead of 10 000 steps was the only clear gain. Applying the trained scorer twice
+over-corrects. These results, and the tests with fewer shots, are in
+[`results/v4/`](results/v4/) and [`results/experiments.md`](results/experiments.md).
 
-## Plan
+## Limitations
 
-1. **Done.** Fixed-depth Pauli gadget circuits on 5 qubits: baselines, the learned
-   models, ablations and error analysis on the validation circuits.
-2. **Done.** Circuits of five families transpiled to a simulated IBM device, with the
-   decoded circuit and the calibration as model inputs.
-3. **Done.** 3 to 11 qubits for training, 12 and 13 for the transfer of the shared
-   scorer. 14 qubits need a 4.3 GB density matrix per simulation and were left out.
-4. **Done.** HAMMER as a baseline, confidence intervals and paired tests, ablations of
-   the inputs, the training sizes and the circuit families, robustness to calibration
-   drift and to the number of shots.
-5. **Done.** Clifford circuits on up to 112 qubits with Pauli-twirled device noise, and
-   corrections of the measured bitstrings only, for circuits too large for 2**n
-   vectors.
-6. **Done.** Dataset v5 (45 * 2^n shots, stacked circuits of one family, QAOA): every
-   model, baseline and ablation rerun with the settings chosen on v4, and the test
-   circuits evaluated once.
+- All data is simulated. The method has not been tried on a real quantum computer.
+- Full noise simulation stops at 13 qubits. Larger circuits are Clifford circuits with
+  approximated noise and only one or two correct outputs.
+- One action flips at most two bits. On very large circuits most wrong shots are further
+  away, and there HAMMER applied twice is better.
+- A circuit family missing from training is corrected poorly, and QAOA not at all.
+- The models are trained for 45 shots per bitstring. On dataset v4, models trained with
+  92 160 shots did not work on circuits with 1 024 shots; a model trained on randomly
+  reduced shot counts worked for both.
+- The models need the calibration of the device, although an error of 50% in it costs
+  little.
 
-## Quick start
+## Project stages
+
+1. A first 5-qubit dataset ([`data/`](data/README.md)): classical methods, the first
+   versions of both models and their ablations.
+2. Dataset v4: circuits of five families on a simulated IBM device, the device
+   information as model input, 3 to 13 qubits, HAMMER, confidence intervals and paired
+   tests, all ablations and the hyperparameter search.
+3. Clifford circuits of up to 112 qubits and corrections that use only the measured
+   bitstrings.
+4. Dataset v5 (45 shots per bitstring, stacked circuits, QAOA): every model, classical
+   method and ablation repeated with the settings chosen on v4, and the test circuits
+   evaluated once.
+
+## Installation
 
 ```bash
 git clone https://github.com/MunenNoKage/DEQUBIT.git && cd DEQUBIT
@@ -446,95 +446,96 @@ pip install -e .
 pre-commit install
 ```
 
-`make setup` does the same in one step, if you have `make`.
+`make setup` does the same in one step.
 
 ## Usage
 
 ```bash
-python -m dequbit train --all       # every model of evaluation.models, every seed
+python -m dequbit train --all                  # train every model with every seed
 python -m dequbit train --model shared_scorer --seed 1
-python -m dequbit evaluate          # models and baselines on the validation circuits
-python -m dequbit ablate no_circuit_context   # one variant of ablation.variants
-python -m dequbit evaluate-clifford # shared scorer and HAMMER on Clifford circuits up to 112 qubits
-python -m dequbit evaluate --split test
+python -m dequbit evaluate                     # all methods on the validation circuits
+python -m dequbit evaluate --split test        # all methods on the test circuits
+python -m dequbit evaluate-clifford            # Clifford circuits of up to 112 qubits
+python -m dequbit ablate no_circuit_context    # one ablation from ablation.variants
 python -m dequbit --set actions.radius=1 train --model mlp   # change one config value
-make data                           # regenerate data_v5/: several hours, see data2/description.md
-streamlit run app/streamlit_app.py  # interactive demo
+make data                                      # generate data_v5/, takes several hours
 ```
 
 All paths, hyperparameters and the seed are in [`config/default.yaml`](config/default.yaml).
-`make reproduce` trains every model with every seed and evaluates them: about three
-hours on a laptop GPU (RTX 4060), much longer on a CPU. `training.device: auto` uses a
-GPU when PyTorch finds one; `requirements.txt` installs the CPU build.
+`make reproduce` trains every model with every seed and evaluates them. It takes about
+three hours on a laptop GPU (RTX 4060) and much longer on a CPU. With
+`training.device: auto` the GPU is used when PyTorch finds one; `requirements.txt`
+installs the CPU version of PyTorch.
 
-In a notebook or a script the same steps are plain functions:
+The same steps from Python:
 
 ```python
 from dequbit.config import load_config
 from dequbit.pipeline import evaluate_split, load_split, train_model
 
 config = load_config()
-validation = load_split(config, "validation", num_qubits=5)  # counts, targets, metadata
+validation = load_split(config, "validation", num_qubits=5)  # counts, ideal distributions, metadata
 model, history = train_model(config, "shared_scorer", seed=0, num_qubits=None)  # all sizes
 metrics, changes = evaluate_split(config, "validation")
 ```
+
+The notebooks in [`notebooks/`](notebooks/README.md) explore the data and analyse the
+results.
 
 ## Repository structure
 
 ```text
 src/dequbit/
-    config.py           loads config/default.yaml
-    dataset.py          reads the .h5 files into shot counts, circuit metadata, qubit features
-    features.py         model inputs: local counts, context, circuit context
-    actions.py          action space, distributions built from corrected shots
+    config.py           reads config/default.yaml
+    dataset.py          reads the .h5 files: shot counts, circuit metadata, device information
+    features.py         model inputs
+    actions.py          actions and corrected distributions
     models/             mlp, shared_scorer, per_qubit; build, save, load
-    baselines.py        oracle, thresholding, repolarizer, readout inversion, MIX, linear map, HAMMER
+    baselines.py        classical methods: oracle, thresholding, repolarizer, readout inversion,
+                        MIX, linear map, HAMMER
     training.py         loss, training loop, early stopping
-    metrics.py          L1, KL, L1 relative change, improved share, flipped bits,
-                        bootstrap intervals, paired comparison, Wilcoxon test
-    evaluate.py         corrected circuits, metrics of every method, figures
-    utils.py            seeding, logging, environment
-    sparse.py           corrections and metrics on the measured bitstrings only
-    pipeline.py         load circuits, train a model, evaluate every method
+    metrics.py          L1, KL, L1 relative change, bootstrap intervals, Wilcoxon test
+    evaluate.py         corrections and metrics of every method, figures
+    sparse.py           corrections and metrics that use only the measured bitstrings
+    pipeline.py         loading circuits, training, evaluation
+    utils.py            seeds, logging, environment
     cli.py              python -m dequbit train | evaluate | evaluate-clifford | ablate
-data2/                  fixed_data_generation.py of the current dataset (v5), generation.py
-                        of v4, clifford_generation.py of the large Clifford circuits,
-                        description.md
-data_v5/, data_clifford/  generated .h5 files, not committed
-data/                   the 5-qubit dataset of the midterm, data card
+data2/                  generators of dataset v5 (fixed_data_generation.py), v4 (generation.py)
+                        and the Clifford circuits (clifford_generation.py), description.md
+data/                   generator and data card of the first 5-qubit dataset
+data_v5/, data_clifford/  generated .h5 files, not in git
 config/default.yaml     paths, hyperparameters, seed
 tests/                  one test file per module
-notebooks/              01-04, see notebooks/README.md
-app/                    Streamlit demo
-models/                 trained weights, not committed
-results/                metrics_*.json, figures/, ablations/, experiments.md; v4/, midterm/
+notebooks/              data exploration and analysis of the results
+models/                 trained weights, not in git
+results/                metrics_*.json, figures/, ablations/, experiments.md;
+                        v4/ and qem5q/ for the earlier datasets
 docs/                   CONTRIBUTING.md, proposal/, poster/, slides/
 ```
 
 ## Reproducibility
 
-- Seed 42 for the oracle and the sampled corrections; the learned models use the
-  training seeds 0 to 4 (`evaluation.seeds`). The splits are separate files with their
-  own generation seeds.
+- Seed 42 is used for the oracle and the drawn actions. The learned models use the
+  training seeds 0 to 4 (`evaluation.seeds`). Training, validation and test circuits are
+  separate files generated with their own seeds.
 - `make reproduce` (or `python -m dequbit train --all` and `python -m dequbit evaluate`)
-  rebuilds [`results/metrics_validation.json`](results/metrics_validation.json); running
+  rebuilds [`results/metrics_validation.json`](results/metrics_validation.json). Running
   the evaluation twice gives identical numbers.
-- The models above were trained and evaluated with Python 3.13.7, NumPy 2.5.3 and
-  PyTorch 2.14.0 (CUDA 13.0) on an RTX 4060 laptop GPU under Windows 11; the
-  environment of the evaluation is also stored in every metrics file. Training on a CPU
-  gives results that differ in the last digits.
+- The models were trained and evaluated with Python 3.13.7, NumPy 2.5.3 and PyTorch
+  2.14.0 (CUDA 13.0) on an RTX 4060 laptop GPU under Windows 11. Every metrics file also
+  stores the environment of its evaluation. Training on a CPU gives results that differ in
+  the last digits.
 
 ## Development
 
 ```bash
-flake8 src/ tests/ app/ && black --check src/ tests/ app/ && isort --check src/ tests/ app/
-black src/ tests/ app/ && isort src/ tests/ app/       # auto-fix
+flake8 src/ tests/ && black --check src/ tests/ && isort --check src/ tests/
+black src/ tests/ && isort src/ tests/       # fix formatting
 pytest
 ```
 
-Pre-commit hooks run the same checks before each commit, see
-`.pre-commit-config.yaml`. Commit conventions are in
-[`docs/CONTRIBUTING.md`](docs/CONTRIBUTING.md).
+Pre-commit hooks run the same checks before every commit (`.pre-commit-config.yaml`).
+Commit conventions are in [`docs/CONTRIBUTING.md`](docs/CONTRIBUTING.md).
 
 ## AI usage
 
